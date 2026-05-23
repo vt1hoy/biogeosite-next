@@ -209,15 +209,36 @@ const links = [
       border-bottom: 1px solid var(--bio-line);
       color: var(--bio-heading);
       font-size: 24px;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     .card p,
     .card li {
+      margin: 0;
       color: var(--bio-text);
       line-height: 1.75;
       font-size: 15px;
+    }
+
+    .idea-block {
+      padding: 26px 24px;
+    }
+
+    .idea-block h2,
+    .idea-block .idea-title {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .idea-block p,
+    .idea-block .idea-text,
+    .idea-block li {
+      font-size: 16px;
+      line-height: 1.75;
     }
 
     .list-block {
@@ -227,7 +248,11 @@ const links = [
     }
 
     .list-block li {
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .list-block li:last-child {
+      margin-bottom: 0;
     }
 
     .metrics-grid {
@@ -328,7 +353,24 @@ const links = [
       }
 
       .card h2 {
-        font-size: 21px;
+        font-size: 20px;
+        line-height: 1.2;
+      }
+
+      .idea-block {
+        padding: 22px 18px;
+      }
+
+      .idea-block h2,
+      .idea-block .idea-title {
+        font-size: 24px;
+        margin-bottom: 14px;
+      }
+
+      .idea-block p,
+      .idea-block .idea-text,
+      .idea-block li {
+        font-size: 15px;
       }
 
       .link-card {
@@ -346,8 +388,8 @@ const links = [
     <!-- Idea + live metrics -->
     <section class="biogeo-section">
       <div class="top-grid">
-        <div class="card">
-          <h2 id="idea-title">{content.ru.ideaTitle}</h2>
+        <div class="card idea-block">
+          <h2 class="idea-title" id="idea-title">{content.ru.ideaTitle}</h2>
           <ul class="list-block" id="idea-list">
             {content.ru.idea.map((item) => (
               <li>{item}</li>

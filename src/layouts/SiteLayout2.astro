@@ -5,7 +5,7 @@
  *
  * Nav mode is derived from URL: case pages show GIS city links; /about, /biogeo, /humanitarian, /contacts show app links.
  */
-const { pageTranslations } = Astro.props;
+const { pageTranslations, showPageHeader = true } = Astro.props;
 
 function normalizePathname(pathname: string) {
   const base = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "") || "";
@@ -24,29 +24,29 @@ const isAppNav = CONTENT_NAV_PATHS.has(currentPath);
 const navTranslations = {
   ru: {
     home: "Главная",
-    dakar: "Дакар",
-    bamako: "Бамако",
-    ouaga: "Уагадугу",
-    niamey: "Ниамей",
-    uav: "БПЛА",
+    healthcareAccess: "Healthcare access",
+    sandPressure: "Sand pressure",
+    hotspots: "Hotspots",
+    suitabilityIndex: "Suitability index",
+    waterAccess: "Water access",
     back: "← назад"
   },
   en: {
     home: "Home",
-    dakar: "Dakar",
-    bamako: "Bamako",
-    ouaga: "Ouagadougou",
-    niamey: "Niamey",
-    uav: "UAV",
+    healthcareAccess: "Healthcare access",
+    sandPressure: "Sand pressure",
+    hotspots: "Hotspots",
+    suitabilityIndex: "Suitability index",
+    waterAccess: "Water access",
     back: "← back"
   },
   fr: {
     home: "Accueil",
-    dakar: "Dakar",
-    bamako: "Bamako",
-    ouaga: "Ouagadougou",
-    niamey: "Niamey",
-    uav: "UAV",
+    healthcareAccess: "Accès aux soins",
+    sandPressure: "Pression sableuse",
+    hotspots: "Hotspots",
+    suitabilityIndex: "Indice d'aptitude",
+    waterAccess: "Accès à l'eau",
     back: "← retour"
   }
 };
@@ -252,11 +252,11 @@ const navLabelsInitial = isAppNav ? appNavTranslations.ru : navTranslations.ru;
                 </>
               ) : (
                 <>
-                  <a href="/dakar" id="nav-dakar">{navLabelsInitial.dakar}</a>
-                  <a href="/bamako" id="nav-bamako">{navLabelsInitial.bamako}</a>
-                  <a href="/ouagadougou" id="nav-ouaga">{navLabelsInitial.ouaga}</a>
-                  <a href="/niamey" id="nav-niamey">{navLabelsInitial.niamey}</a>
-                  <a href="/uav" id="nav-uav">{navLabelsInitial.uav}</a>
+                  <a href="/healthcare-access" id="nav-healthcare-access">{navLabelsInitial.healthcareAccess}</a>
+                  <a href="/sand-pressure" id="nav-sand-pressure">{navLabelsInitial.sandPressure}</a>
+                  <a href="/hotspots" id="nav-hotspots">{navLabelsInitial.hotspots}</a>
+                  <a href="/suitability-index" id="nav-suitability-index">{navLabelsInitial.suitabilityIndex}</a>
+                  <a href="/water-access" id="nav-water-access">{navLabelsInitial.waterAccess}</a>
                 </>
               )}
             </nav>
@@ -271,11 +271,13 @@ const navLabelsInitial = isAppNav ? appNavTranslations.ru : navTranslations.ru;
       </header>
 
       <main class="content">
-        <div class="hero-text">
-          <a href="/" id="back" class="back-link">← назад</a>
-          <h1 id="title">{pageTranslations.ru.title}</h1>
-          <p id="subtitle" class="subtitle">{pageTranslations.ru.subtitle}</p>
-        </div>
+        {showPageHeader && (
+          <div class="hero-text">
+            <a href="/" id="back" class="back-link">← назад</a>
+            <h1 id="title">{pageTranslations.ru.title}</h1>
+            <p id="subtitle" class="subtitle">{pageTranslations.ru.subtitle}</p>
+          </div>
+        )}
 
         <slot />
       </main>
@@ -287,11 +289,11 @@ const navLabelsInitial = isAppNav ? appNavTranslations.ru : navTranslations.ru;
       /** Case pages: [elementId, key on navTranslations[lang]] */
       const caseNavFields = [
         ["nav-home", "home"],
-        ["nav-dakar", "dakar"],
-        ["nav-bamako", "bamako"],
-        ["nav-ouaga", "ouaga"],
-        ["nav-niamey", "niamey"],
-        ["nav-uav", "uav"],
+        ["nav-healthcare-access", "healthcareAccess"],
+        ["nav-sand-pressure", "sandPressure"],
+        ["nav-hotspots", "hotspots"],
+        ["nav-suitability-index", "suitabilityIndex"],
+        ["nav-water-access", "waterAccess"],
         ["back", "back"]
       ];
 

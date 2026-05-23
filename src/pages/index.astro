@@ -4,76 +4,79 @@
  * Card order must match translations[].cards[] indices.
  */
 const gisBlocks = [
-  { image: "/images/dakar.jpg", link: "/dakar" },
-  { image: "/images/bamako.jpg", link: "/bamako" },
-  { image: "/images/ouagadougou.jpg", link: "/ouagadougou" },
-  { image: "/images/niamey.jpg", link: "/niamey" },
-  { image: "/images/fvp.jpg", link: "/uav" }
+  { image: "/images/healthcare_logo.png", link: "/healthcare-access" },
+  { image: "/images/sand_logo.png", link: "/sand-pressure" },
+  { image: "/images/hotspots_logo.png", link: "/hotspots" },
+  { image: "/images/suitability_logo.png", link: "/suitability-index" },
+  { image: "/images/water_logo.png", link: "/water-access" }
 ];
 
 const translations = {
   ru: {
     brand: "BIOGEO PORTFOLIO",
     navContacts: "Контакты",
-    heroTitle: "Приветствую! Я специалист по GIS и биогеографии.",
-    heroSubtitle: "Исследую города, ресурсы и гуманитарные проекты в регионе Сахель.",
+    heroTitle: "Создаю GIS-кейсы для анализа городов, ресурсов и гуманитарных задач в Сахеле.",
+    heroSubtitle:
+      "Работаю с открытыми пространственными данными: доступность услуг, водная инфраструктура, давление песков, конфликтные зоны и аграрный потенциал.",
     heroBtnAbout: "Обо мне",
     heroBtnBiogeo: "Токен BIOGEO",
     heroBtnHumanitarian: "Гуманитарные миссии",
     heroBtnSenegalGis: "Данные GIS по Сенегалу",
     heroBtnNotcoin: "Notcoin Strategy",
-    sectionTitle: "GIS НАВЫКИ",
-    sectionSubtitle: "Мои проекты и исследования",
+    sectionTitle: "GIS-КЕЙСЫ",
+    sectionSubtitle: "Карты, методологии и исследовательские проекты",
     cards: [
-      { city: "Дакар", theme: "Урбанистика", desc: "Городская морфология, транспорт" },
-      { city: "Бамако", theme: "Ресурсы", desc: "Полезные ископаемые, ресурсы" },
-      { city: "Уагадугу", theme: "Сельское хозяйство", desc: "Агроанализ и землепользование" },
-      { city: "Ниамей", theme: "Вода", desc: "Гидрология и водные ресурсы" },
-      { city: "БПЛА", theme: "Дроны", desc: "Аэрофотосъёмка и мониторинг" }
+      { city: "Healthcare access", theme: "", desc: "Доступность медицины и слабые зоны" },
+      { city: "Sand pressure", theme: "", desc: "Давление песков на городскую ткань" },
+      { city: "Hotspots", theme: "", desc: "Очаги риска и пространственная плотность" },
+      { city: "Suitability index", theme: "", desc: "Индекс пригодности территорий" },
+      { city: "Water access", theme: "", desc: "Доступ к воде и уязвимые зоны" }
     ]
   },
 
   en: {
     brand: "BIOGEO PORTFOLIO",
     navContacts: "Contacts",
-    heroTitle: "Hello! I am a GIS and biogeography specialist.",
-    heroSubtitle: "I work on cities, resources and humanitarian projects in the Sahel region.",
+    heroTitle: "I create GIS cases for analyzing cities, resources and humanitarian challenges in the Sahel.",
+    heroSubtitle:
+      "I work with open spatial data: service accessibility, water infrastructure, sand pressure, conflict zones and agricultural potential.",
     heroBtnAbout: "About",
     heroBtnBiogeo: "BIOGEO Token",
     heroBtnSahel: "Sahel Plan",
     heroBtnHumanitarian: "Humanitarian Missions",
     heroBtnSenegalGis: "Senegal GIS Data",
     heroBtnNotcoin: "Notcoin Strategy",
-    sectionTitle: "GIS SKILLS",
-    sectionSubtitle: "My projects and research",
+    sectionTitle: "GIS CASES",
+    sectionSubtitle: "Maps, methodologies and research projects",
     cards: [
-      { city: "Dakar", theme: "Urbanism", desc: "Urban morphology, transport" },
-      { city: "Bamako", theme: "Resources", desc: "Minerals, resources" },
-      { city: "Ouagadougou", theme: "Agriculture", desc: "Agri-analysis and land use" },
-      { city: "Niamey", theme: "Water", desc: "Hydrology and water resources" },
-      { city: "UAV", theme: "Drones", desc: "Aerial imagery and monitoring" }
+      { city: "Healthcare access", theme: "", desc: "Medical accessibility and underserved zones" },
+      { city: "Sand pressure", theme: "", desc: "Sand pressure on the urban fabric" },
+      { city: "Hotspots", theme: "", desc: "Risk hotspots and spatial concentration" },
+      { city: "Suitability index", theme: "", desc: "Territorial suitability assessment" },
+      { city: "Water access", theme: "", desc: "Water access and vulnerable zones" }
     ]
   },
 
   fr: {
     brand: "BIOGEO PORTFOLIO",
     navContacts: "Contacts",
-    heroTitle: "Bonjour ! Je suis spécialiste en SIG et biogéographie.",
-    heroSubtitle: "J'étudie les villes, les ressources et les projets humanitaires dans la région du Sahel.",
+    heroTitle: "Je développe des cas SIG pour analyser les villes, les ressources et les enjeux humanitaires au Sahel.",
+    heroSubtitle:
+      "Je travaille avec des données spatiales ouvertes : accessibilité des services, infrastructures hydrauliques, pression du sable, zones de conflit et potentiel agricole.",
     heroBtnAbout: "À propos",
     heroBtnBiogeo: "Jeton BIOGEO",
     heroBtnSahel: "Plan Sahel",
     heroBtnHumanitarian: "Missions humanitaires",
     heroBtnSenegalGis: "Données SIG Sénégal",
     heroBtnNotcoin: "Stratégie Notcoin",
-    sectionTitle: "COMPÉTENCES GIS",
-    sectionSubtitle: "Mes projets et recherches",
+    sectionTitle: "CAS SIG",
+    sectionSubtitle: "Cartes, méthodologies et projets de recherche",
     cards: [
-      { city: "Dakar", theme: "Urbanisme", desc: "Morphologie urbaine, transport" },
-      { city: "Bamako", theme: "Ressources", desc: "Ressources minérales" },
-      { city: "Ouagadougou", theme: "Agriculture", desc: "Agro-analyse et usage des terres" },
-      { city: "Niamey", theme: "Eau", desc: "Hydrologie et ressources en eau" },
-      { city: "UAV", theme: "Drones", desc: "Imagerie aérienne et suivi" }
+      { city: "Accès aux soins", theme: "", desc: "Accessibilité médicale et zones sous-desservies" },
+      { city: "Pression sableuse", theme: "", desc: "Pression du sable sur le tissu urbain" },
+      { city: "Hotspots", theme: "", desc: "Foyers de risque et concentration spatiale" },
+      { city: "Indice d’aptitude", theme: "", desc: "Évaluation de l’aptitude territoriale" },
+      { city: "Accès à l’eau", theme: "", desc: "Accès à l’eau et zones vulnérables" }
     ]
   }
 };
@@ -315,6 +318,10 @@ const translations = {
         margin-top: 4px;
         font-size: 18px;
         font-weight: 700;
+      }
+
+      .project-theme:empty {
+        display: none;
       }
 
       .project-line {

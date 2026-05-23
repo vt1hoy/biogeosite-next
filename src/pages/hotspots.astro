@@ -1,0 +1,545 @@
+---
+/**
+ * Bamako — mineral resources. Compact public view (structure aligned with dakar.astro).
+ */
+import SiteLayout2 from "../layouts/SiteLayout2.astro";
+
+const pageTranslations = {
+  ru: {
+    title: "Hotspots",
+    subtitle:
+      "Пилотный GIS-кейс для выявления концентрации конфликтных событий. Conflict Hotspots показывает, как открытые данные о событиях, смертности, гражданском ущербе, населении, дорогах, городах и административных границах можно использовать для обзорных карт конфликтной интенсивности Мали и Алеппо."
+  },
+  en: {
+    title: "Hotspots",
+    subtitle:
+      "A pilot GIS case for mapping conflict-event concentration. The Conflict Hotspots pilot shows how open conflict data, fatalities, civilian impact, population context, roads, cities, and administrative boundaries can support conflict-intensity overview maps for Mali and Aleppo."
+  },
+  fr: {
+    title: "Hotspots",
+    subtitle:
+      "Un cas pilote SIG pour identifier la concentration spatiale des conflits. Le pilote Conflict Hotspots montre comment des données ouvertes sur les événements, les décès, l'impact civil, la population, les routes, les villes et les limites administratives peuvent produire des cartes d'intensité conflictuelle pour le Mali et Alep."
+  }
+};
+
+const images = [
+  { src: "/assets/hotspots/images/mali_hotspots.png" },
+  { src: "/assets/hotspots/images/aleppo_hotspots.png" }
+];
+
+function toOptimized(src) {
+  return src.replace("/assets/", "/assets_optimized/").replace(/\.(png|jpg|jpeg)$/i, ".webp");
+}
+
+// PDF path — add file under /assets/hotspots/pdf/ when ready
+const pdfs = [
+  { file: "/assets/hotspots/pdf/mali_hotspots.pdf" },
+  { file: "/assets/hotspots/pdf/aleppo_hotspots.pdf" }
+];
+
+const translations = {
+  ru: {
+    overviewTitle: "Обзор подхода",
+    overviewPoints: [
+      "Кейс оценивает, как зарегистрированные конфликтные события распределены относительно населённых зон, транспортных коридоров, городов и административных границ. Цель - выявить территории концентрации насилия, доминирующие типы конфликта, зоны повышенной смертности и гражданского ущерба, а также участки для дальнейшего гуманитарного, security или территориального анализа. Результат не является real-time security assessment или официальной моделью риска, а представляет собой open-data conflict hotspot proxy для пространственного анализа."
+    ],
+    maps: "Карты",
+    imageTitles: ["Карта 1 — Bamako (placeholder)", "Карта 2 — Bamako (placeholder)"],
+    keyFindingsTitle: "Пример результатов",
+    keyFindingsCase1Title: "Sample findings — Mali Conflict Hotspots",
+    keyFindingsCase2Title: "Sample findings — Aleppo Conflict Hotspots",
+    keyFindingsCase1: [
+      "Всего зарегистрированных событий в выбранной AOI: 2,437",
+      "Общее число fatalities: 19,008, включая 7,450 civilian deaths",
+      "Средняя летальность: 7.8 fatalities per event",
+      "Доминирующий тип событий: one-sided violence, ~59.3%",
+      "Основной hotspot-коридор: центральный Mopti-Ségou, с продолжением на восток к Gao"
+    ],
+    keyFindingsCase2: [
+      "Всего зарегистрированных событий в выбранной AOI: 397",
+      "Общее число fatalities: 3,760, включая 707 civilian deaths",
+      "Средняя летальность: 9.5 fatalities per event",
+      "Доминирующий тип событий: state-based conflict, ~66.2%",
+      "Основная hotspot-зона: western Aleppo, с продолжением к Al Bab и Manbij"
+    ],
+    methodTitle: "Методологическая рамка",
+    methodSteps: [
+      "Workflow объединяет открытые conflict-event records, административные границы, точки городов, дорожные сети и контекст плотности населения. События фильтруются по периоду и обрезаются по study areas: Mali с буфером 100 км и Aleppo Governorate с буфером 20 км. Далее они классифицируются как state-based conflict, non-state conflict или one-sided violence. Базовые показатели включают количество событий, fatalities, civilian deaths, средние fatalities per event и доли типов событий. Затем создаётся нормализованная hotspot surface, показывающая пространственную концентрацию конфликтной интенсивности. Исходная статистика остаётся технической базой, а hotspot layer используется для интерпретации, сравнения зон и GIS-ready conflict overview outputs."
+    ],
+    pdfTitles: [
+      "Bamako — Field Brief (placeholder)",
+      "Bamako — Field Brief (placeholder)"
+    ],
+    pdfOpen: "Открыть PDF"
+  },
+
+  en: {
+    overviewTitle: "Case overview",
+    overviewPoints: [
+      "The case assesses how recorded conflict events are distributed relative to populated areas, mobility corridors, cities, and administrative boundaries. The goal is to identify where violence concentrates, which conflict types dominate, where fatalities and civilian deaths indicate stronger pressure, and which zones may require further humanitarian, security, or territorial analysis. The result is not a real-time security assessment or official risk model, but an open-data conflict hotspot proxy for spatial analysis."
+    ],
+    maps: "Maps",
+    imageTitles: ["Map 1 — Bamako (placeholder)", "Map 2 — Bamako (placeholder)"],
+    keyFindingsTitle: "Sample findings",
+    keyFindingsCase1Title: "Sample findings — Mali Conflict Hotspots",
+    keyFindingsCase2Title: "Sample findings — Aleppo Conflict Hotspots",
+    keyFindingsCase1: [
+      "Total recorded events within selected AOI: 2,437",
+      "Total fatalities: 19,008, including 7,450 civilian deaths",
+      "Average lethality: 7.8 fatalities per event",
+      "Dominant event type: one-sided violence, ~59.3%",
+      "Main hotspot corridor: central Mopti-Ségou, extending eastward toward Gao"
+    ],
+    keyFindingsCase2: [
+      "Total recorded events within selected AOI: 397",
+      "Total fatalities: 3,760, including 707 civilian deaths",
+      "Average lethality: 9.5 fatalities per event",
+      "Dominant event type: state-based conflict, ~66.2%",
+      "Main hotspot zone: western Aleppo, extending toward Al Bab and Manbij"
+    ],
+    methodTitle: "Methodological frame",
+    methodSteps: [
+      "The workflow combines open conflict-event records, administrative boundaries, city points, road networks, and population-density context. Conflict events are filtered by time period and clipped to Mali with a 100 km buffer and Aleppo Governorate with a 20 km buffer. Events are classified as state-based conflict, non-state conflict, or one-sided violence. Core indicators include event counts, fatalities, civilian deaths, average fatalities per event, and event-type shares. A normalized hotspot surface then shows where conflict intensity is spatially concentrated. Original event statistics remain the technical evidence base, while the hotspot layer supports cartographic interpretation, zone comparison, and GIS-ready conflict overview outputs."
+    ],
+    pdfTitles: [
+      "Bamako — Field Brief (placeholder)",
+      "Bamako — Field Brief (placeholder)"
+    ],
+    pdfOpen: "Open PDF"
+  },
+
+  fr: {
+    overviewTitle: "Vue d'ensemble",
+    overviewPoints: [
+      "Le cas évalue la distribution des événements de conflit enregistrés par rapport aux zones peuplées, aux corridors de mobilité, aux villes et aux limites administratives. L'objectif est d'identifier les zones de concentration de la violence, les types de conflit dominants, les secteurs où les décès et pertes civiles indiquent une pression plus forte, ainsi que les zones nécessitant une analyse humanitaire, sécuritaire ou territoriale plus poussée. Le résultat n'est pas une évaluation de sécurité en temps réel ni un modèle officiel de risque, mais un proxy open-data de conflict hotspots pour l'analyse spatiale."
+    ],
+    maps: "Cartes",
+    imageTitles: ["Carte 1 — Bamako (placeholder)", "Carte 2 — Bamako (placeholder)"],
+    keyFindingsTitle: "Résultats exemple",
+    keyFindingsCase1Title: "Sample findings — Mali Conflict Hotspots",
+    keyFindingsCase2Title: "Sample findings — Aleppo Conflict Hotspots",
+    keyFindingsCase1: [
+      "Nombre total d'événements enregistrés dans l'AOI sélectionnée : 2,437",
+      "Nombre total de fatalities : 19,008, dont 7,450 civilian deaths",
+      "Létalité moyenne : 7.8 fatalities per event",
+      "Type d'événement dominant : one-sided violence, ~59.3%",
+      "Principal corridor hotspot : Mopti-Ségou central, avec une extension vers l'est en direction de Gao"
+    ],
+    keyFindingsCase2: [
+      "Nombre total d'événements enregistrés dans l'AOI sélectionnée : 397",
+      "Nombre total de fatalities : 3,760, dont 707 civilian deaths",
+      "Létalité moyenne : 9.5 fatalities per event",
+      "Type d'événement dominant : state-based conflict, ~66.2%",
+      "Principale zone hotspot : ouest d'Alep, avec une extension vers Al Bab et Manbij"
+    ],
+    methodTitle: "Cadre méthodologique",
+    methodSteps: [
+      "Le workflow combine des conflict-event records ouverts, des limites administratives, des points de villes, des réseaux routiers et un contexte de densité de population. Les événements sont filtrés par période et découpés selon les zones d'étude : le Mali avec un buffer de 100 km et le gouvernorat d'Alep avec un buffer de 20 km. Ils sont classés en state-based conflict, non-state conflict et one-sided violence. Les indicateurs incluent le nombre d'événements, les fatalities, les civilian deaths, les fatalities per event et les parts par type d'événement. Une surface hotspot normalisée montre ensuite la concentration spatiale de l'intensité conflictuelle. Les statistiques originales restent la base technique, tandis que la couche hotspot sert à l'interprétation, à la comparaison des zones et aux outputs conflict overview prêts pour SIG."
+    ],
+    pdfTitles: [
+      "Bamako — Field Brief (placeholder)",
+      "Bamako — Field Brief (placeholder)"
+    ],
+    pdfOpen: "Ouvrir le PDF"
+  }
+};
+---
+
+<SiteLayout2 pageTranslations={pageTranslations}>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .block {
+      --case-border: #d9e1ea;
+      --case-surface: rgba(255, 255, 255, 0.96);
+      --case-surface-muted: #fbfdff;
+      --case-heading: #1d3d67;
+      --case-subheading: #284a73;
+      --case-text: #425b78;
+      --case-muted: #5d6f86;
+      --case-link: #174b87;
+
+      background: var(--case-surface);
+      padding: 26px 24px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      border: 1px solid var(--case-border);
+      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
+      overflow: hidden;
+    }
+
+    .block:first-of-type {
+      margin-top: 0;
+    }
+
+    .block h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8edf3;
+      color: var(--case-heading);
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .list-block {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--case-text);
+      line-height: 1.8;
+      list-style-type: disc;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: var(--case-text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .overview-text p {
+      margin: 0 0 10px;
+    }
+
+    .overview-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .image-card {
+      background: #fff;
+      border: 1px solid #dde5ed;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .image-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--case-muted);
+    }
+
+    .image-caption a {
+      color: var(--case-link);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .methodology-frame-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .methodology-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .methodology-card ul,
+    .methodology-card .list-block {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .methodology-card li,
+    .methodology-card .list-block li {
+      margin: 0;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .brief-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .pdf-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .pdf-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .pdf-card a {
+      color: var(--case-link);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .findings-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .findings-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .block li,
+    .image-caption a,
+    .pdf-card h3,
+    .findings-card h3 {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .image-grid,
+      .findings-grid,
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .block {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .block h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .pdf-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+
+      .pdf-card,
+      .info-card,
+      .findings-card {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .findings-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+
+  <div class="block">
+    <h2 id="overview-heading">{translations.ru.overviewTitle}</h2>
+    <div class="overview-text" id="overview-text">
+      {translations.ru.overviewPoints.map((item) => (
+        <p>{item}</p>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="maps-heading">{translations.ru.maps}</h2>
+
+    <div class="image-grid">
+      {images.map((item, index) => (
+        <div class="image-card">
+          <a href={item.src} target="_blank" rel="noopener noreferrer">
+            <img
+              src={toOptimized(item.src)}
+              style="width: 100%; height: auto;"
+              alt={`bamako-map-${index + 1}`}
+            />
+          </a>
+          <div class="image-caption">
+            <a href={item.src} target="_blank" rel="noopener noreferrer" id={`image-title-${index}`}>
+              {translations.ru.imageTitles[index]}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="findings-heading">{translations.ru.keyFindingsTitle}</h2>
+
+    <div class="findings-grid">
+      <div class="findings-card">
+        <h3 id="findings-case1-heading">{translations.ru.keyFindingsCase1Title}</h3>
+        <ul class="list-block" id="findings-case1-list">
+          {translations.ru.keyFindingsCase1.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="findings-card">
+        <h3 id="findings-case2-heading">{translations.ru.keyFindingsCase2Title}</h3>
+        <ul class="list-block" id="findings-case2-list">
+          {translations.ru.keyFindingsCase2.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="method-heading">{translations.ru.methodTitle}</h2>
+
+    <div class="methodology-frame-stack">
+      <div class="info-card methodology-card">
+        <ul class="list-block" id="method-list">
+          {translations.ru.methodSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="brief-grid">
+        {pdfs.map((pdf, index) => (
+          <div class="pdf-card brief-card">
+            <h3 id={`pdf-title-${index}`}>{translations.ru.pdfTitles[index]}</h3>
+            <a href={pdf.file} target="_blank" rel="noopener noreferrer" class="pdf-open">
+              {translations.ru.pdfOpen}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ translations }}>
+    const i18n = translations;
+    const LANG_KEY = "lang";
+
+    const staticTextFields = [
+      ["overview-heading", "overviewTitle"],
+      ["findings-heading", "keyFindingsTitle"],
+      ["findings-case1-heading", "keyFindingsCase1Title"],
+      ["findings-case2-heading", "keyFindingsCase2Title"],
+      ["maps-heading", "maps"],
+      ["method-heading", "methodTitle"]
+    ];
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function fillListElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        })
+      );
+    }
+
+    function fillParagraphElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          return p;
+        })
+      );
+    }
+
+    function applyIndexedTitles(prefix, titles) {
+      titles.forEach((title, index) => {
+        setText(`${prefix}-${index}`, title);
+      });
+    }
+
+    function applyPageCopy(lang) {
+      const t = i18n[lang];
+      if (!t) return;
+
+      for (const [id, key] of staticTextFields) {
+        setText(id, t[key]);
+      }
+
+      fillParagraphElement("overview-text", t.overviewPoints);
+      fillListElement("findings-case1-list", t.keyFindingsCase1);
+      fillListElement("findings-case2-list", t.keyFindingsCase2);
+      fillListElement("method-list", t.methodSteps);
+
+      applyIndexedTitles("image-title", t.imageTitles);
+      applyIndexedTitles("pdf-title", t.pdfTitles);
+
+      document.querySelectorAll(".pdf-open").forEach((el) => {
+        el.textContent = t.pdfOpen;
+      });
+    }
+
+    function initCasePage() {
+      applyPageCopy(localStorage.getItem(LANG_KEY) || "ru");
+
+      window.addEventListener("languageChanged", (event) => {
+        applyPageCopy(event.detail.lang);
+      });
+    }
+
+    initCasePage();
+  </script>
+</SiteLayout2>

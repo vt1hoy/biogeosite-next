@@ -10,7 +10,7 @@
     "optimize:assets": "node scripts/optimize-public-assets.mjs"
   },
   "dependencies": {
-    "astro": "^5.7.0",
+    "astro": "^6.3.6",
     "sharp": "^0.34.3"
   }
 }

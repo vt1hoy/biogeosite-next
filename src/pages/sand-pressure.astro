@@ -1,0 +1,539 @@
+---
+/**
+ * Sand Pressure. Compact public view (structure aligned with dakar.astro).
+ */
+import SiteLayout2 from "../layouts/SiteLayout2.astro";
+
+const pageTranslations = {
+  ru: {
+    title: "Sand Pressure",
+    subtitle:
+      "Пилотный GIS/RS-кейс по оценке sand/bare-surface pressure вокруг Нуакшота. Sand Pressure pilot показывает, как Landsat 8/9 bands 2–7, спектральные индексы, городские слои OSM и дорожные сети могут использоваться для создания sand/bare proxy-карт и метрик давления."
+  },
+  en: {
+    title: "Sand Pressure",
+    subtitle:
+      "A pilot GIS/RS case for assessing sand/bare-surface pressure around Nouakchott. The Sand Pressure pilot shows how Landsat 8/9 bands 2–7, spectral indices, OSM urban layers, and road networks can be used to produce sand/bare proxy maps and pressure metrics."
+  },
+  fr: {
+    title: "Pression sableuse",
+    subtitle:
+      "Un cas pilote SIG/télédétection pour évaluer la pression des surfaces sableuses et nues autour de Nouakchott. Le pilote Sand Pressure montre comment les bandes 2–7 de Landsat 8/9, les indices spectraux, les couches urbaines OSM et les réseaux routiers peuvent être utilisés pour produire des cartes proxy sand/bare et des métriques de pression."
+  }
+};
+
+// Temporary: placeholder maps until /assets/sand-pressure/images/ assets are ready
+const images = [
+  { src: "/assets/sand-pressure/images/nouakchott_sand_pressure.png" },
+  { src: "/assets/sand-pressure/images/nouakchott_sand_pressure2.png" }
+];
+
+function toOptimized(src) {
+  return src.replace("/assets/", "/assets_optimized/").replace(/\.(png|jpg|jpeg)$/i, ".webp");
+}
+
+const pdfs = [
+  { file: "/assets/sand-pressure/pdf/nouakchott_sand_pressure.pdf" },
+  { file: "/assets/sand-pressure/pdf/nouakchott_sand_pressure2.pdf" }
+];
+
+const translations = {
+  ru: {
+    overviewTitle: "Обзор подхода",
+    overviewPoints: [
+      "Кейс оценивает, где песчаные и оголённые поверхности концентрируются относительно городской ткани Нуакшота и основных дорожных коридоров. Основная задача — выявить зоны, где сухие открытые поверхности наиболее заметны в спектральном сигнале, где они подходят к городской кромке и где пересекаются с транспортными коридорами. Результат не является официальной картой дюн или моделью переноса песка, а работает как Landsat-based sand/bare-surface proxy для пространственного анализа."
+    ],
+    maps: "Карты",
+    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — Nouakchott2"],
+    keyFindingsTitle: "Пример результатов",
+    keyFindingsCase1Title: "Sample findings — Nouakchott Sand Pressure",
+    keyFindingsCase2Title: "Пример результатов — кейс 2",
+    keyFindingsCase1: [
+      "Анализируемая AOI: ~1 604,5 км²",
+      "High sand/bare area: ~773,1 км²",
+      "High sand/bare share: ~48,2% AOI",
+      "Urban-edge pressure: ~26,9% в буфере 500 м",
+      "Road-corridor pressure: ~12,6% в буфере 500 м"
+    ],
+    keyFindingsCase2: [
+      "Пример метрики 1 (placeholder)",
+      "Пример метрики 2 (placeholder)",
+      "Пример вывода (placeholder)"
+    ],
+    methodTitle: "Методологическая рамка",
+    methodSteps: [
+      "Workflow объединяет мультиспектральные bands Landsat 8/9, спектральные индексы, urban footprint на основе OSM, основные дороги и 100-метровую аналитическую сетку. Landsat bands 2–7 используются для расчёта NDVI, MNDWI, NDBI, BSI, MBI, SWIR contrast и NDMI. Составной Sand/Bare Surface Score строится из нормализованных bare-surface и SWIR-related индикаторов, при этом влияние растительности снижается через NDVI. Полученная high sand/bare mask агрегируется к 100-метровой сетке и пересекается с буферами городской кромки и дорожных коридоров. Raw score values сохраняются как технический результат модели, а pressure metrics используются для картографической интерпретации, сравнения зон и GIS-ready outputs."
+    ],
+    pdfTitles: [
+      "Sand pressure — Nouakchott",
+      "Sand pressure — Nouakchott2"
+    ],
+    pdfOpen: "Открыть PDF"
+  },
+
+  en: {
+    overviewTitle: "Case overview",
+    overviewPoints: [
+      "The case assesses where sand-dominated and bare-surface conditions are concentrated relative to Nouakchott's urban footprint and main road corridors. The main goal is to identify areas where dry exposed surfaces are most visible in the spectral signal, where they approach the urban edge, and where they intersect transport corridors. The result is not an official dune map or sediment-transport model, but a Landsat-based sand/bare-surface proxy for spatial analysis."
+    ],
+    maps: "Maps",
+    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — Nouakchott2"],
+    keyFindingsTitle: "Sample findings",
+    keyFindingsCase1Title: "Sample findings — Nouakchott Sand Pressure",
+    keyFindingsCase2Title: "Sample findings — case 2",
+    keyFindingsCase1: [
+      "Analyzed AOI: ~1,604.5 km²",
+      "High sand/bare area: ~773.1 km²",
+      "High sand/bare share: ~48.2% of AOI",
+      "Urban-edge pressure: ~26.9% within 500 m buffer",
+      "Road-corridor pressure: ~12.6% within 500 m buffer"
+    ],
+    keyFindingsCase2: [
+      "Sample metric 1 (placeholder)",
+      "Sample metric 2 (placeholder)",
+      "Sample insight (placeholder)"
+    ],
+    methodTitle: "Methodological frame",
+    methodSteps: [
+      "The workflow combines Landsat 8/9 multispectral bands, spectral indices, OSM-derived urban footprint, main roads, and a 100 m analytical grid. Landsat bands 2–7 are used to calculate NDVI, MNDWI, NDBI, BSI, MBI, SWIR contrast, and NDMI. A composite Sand/Bare Surface Score is built from normalized bare-surface and SWIR-related indicators, with vegetation influence reduced through NDVI. The resulting high sand/bare mask is aggregated to the 100 m grid and intersected with urban-edge and road-corridor buffers. Raw score values are preserved as the technical model output, while pressure metrics are used for cartographic interpretation, zone comparison, and GIS-ready outputs."
+    ],
+    pdfTitles: [
+      "Sand pressure — Nouakchott",
+      "Sand pressure — Nouakchott2"
+    ],
+    pdfOpen: "Open PDF"
+  },
+
+  fr: {
+    overviewTitle: "Vue d'ensemble",
+    overviewPoints: [
+      "Ce cas évalue où les surfaces sableuses et nues se concentrent par rapport à l'empreinte urbaine de Nouakchott et aux principaux corridors routiers. L'objectif principal est d'identifier les zones où les surfaces sèches exposées sont les plus visibles dans le signal spectral, où elles se rapprochent de la limite urbaine et où elles croisent les corridors de transport. Le résultat n'est pas une carte officielle des dunes ni un modèle de transport du sable, mais un proxy sand/bare-surface basé sur Landsat pour l'analyse spatiale."
+    ],
+    maps: "Cartes",
+    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — Nouakchott2"],
+    keyFindingsTitle: "Résultats exemple",
+    keyFindingsCase1Title: "Sample findings — Nouakchott Sand Pressure",
+    keyFindingsCase2Title: "Résultats exemple — cas 2",
+    keyFindingsCase1: [
+      "AOI analysée : ~1 604,5 km²",
+      "Surface high sand/bare : ~773,1 km²",
+      "Part high sand/bare : ~48,2 % de l'AOI",
+      "Pression sur la limite urbaine : ~26,9 % dans le buffer de 500 m",
+      "Pression sur les corridors routiers : ~12,6 % dans le buffer de 500 m"
+    ],
+    keyFindingsCase2: [
+      "Métrique exemple 1 (placeholder)",
+      "Métrique exemple 2 (placeholder)",
+      "Exemple de lecture (placeholder)"
+    ],
+    methodTitle: "Cadre méthodologique",
+    methodSteps: [
+      "Le workflow combine les bandes multispectrales Landsat 8/9, des indices spectraux, une empreinte urbaine dérivée d'OSM, les routes principales et une grille analytique de 100 m. Les bandes 2–7 de Landsat sont utilisées pour calculer NDVI, MNDWI, NDBI, BSI, MBI, SWIR contrast et NDMI. Un Sand/Bare Surface Score composite est construit à partir d'indicateurs normalisés liés aux surfaces nues et au SWIR, avec une réduction de l'influence de la végétation via NDVI. Le masque high sand/bare obtenu est agrégé à la grille de 100 m puis croisé avec les buffers de la limite urbaine et des corridors routiers. Les valeurs brutes du score sont conservées comme sortie technique du modèle, tandis que les pressure metrics servent à l'interprétation cartographique, à la comparaison des zones et aux exports SIG prêts à l'emploi."
+    ],
+    pdfTitles: [
+      "Sand pressure — Nouakchott",
+      "Sand pressure — Nouakchott2"
+    ],
+    pdfOpen: "Ouvrir le PDF"
+  }
+};
+---
+
+<SiteLayout2 pageTranslations={pageTranslations}>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .block {
+      --case-border: #d9e1ea;
+      --case-surface: rgba(255, 255, 255, 0.96);
+      --case-surface-muted: #fbfdff;
+      --case-heading: #1d3d67;
+      --case-subheading: #284a73;
+      --case-text: #425b78;
+      --case-muted: #5d6f86;
+      --case-link: #174b87;
+
+      background: var(--case-surface);
+      padding: 26px 24px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      border: 1px solid var(--case-border);
+      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
+      overflow: hidden;
+    }
+
+    .block:first-of-type {
+      margin-top: 0;
+    }
+
+    .block h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8edf3;
+      color: var(--case-heading);
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .list-block {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--case-text);
+      line-height: 1.8;
+      list-style-type: disc;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: var(--case-text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .overview-text p {
+      margin: 0 0 10px;
+    }
+
+    .overview-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .image-card {
+      background: #fff;
+      border: 1px solid #dde5ed;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .image-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--case-muted);
+    }
+
+    .image-caption a {
+      color: var(--case-link);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .methodology-frame-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .methodology-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .methodology-card ul,
+    .methodology-card .list-block {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .methodology-card li,
+    .methodology-card .list-block li {
+      margin: 0;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .brief-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .pdf-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .pdf-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .pdf-card a {
+      color: var(--case-link);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .findings-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .findings-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .block li,
+    .image-caption a,
+    .pdf-card h3,
+    .findings-card h3 {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .image-grid,
+      .findings-grid,
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .block {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .block h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .pdf-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+
+      .pdf-card,
+      .info-card,
+      .findings-card {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .findings-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+
+  <div class="block">
+    <h2 id="overview-heading">{translations.ru.overviewTitle}</h2>
+    <div class="overview-text" id="overview-text">
+      {translations.ru.overviewPoints.map((item) => (
+        <p>{item}</p>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="maps-heading">{translations.ru.maps}</h2>
+
+    <div class="image-grid">
+      {images.map((item, index) => (
+        <div class="image-card">
+          <a href={item.src} target="_blank" rel="noopener noreferrer">
+            <img
+              src={toOptimized(item.src)}
+              style="width: 100%; height: auto;"
+              alt={`uav-map-${index + 1}`}
+            />
+          </a>
+          <div class="image-caption">
+            <a href={item.src} target="_blank" rel="noopener noreferrer" id={`image-title-${index}`}>
+              {translations.ru.imageTitles[index]}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="findings-heading">{translations.ru.keyFindingsTitle}</h2>
+
+    <div class="findings-grid">
+      <div class="findings-card">
+        <h3 id="findings-case1-heading">{translations.ru.keyFindingsCase1Title}</h3>
+        <ul class="list-block" id="findings-case1-list">
+          {translations.ru.keyFindingsCase1.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="findings-card">
+        <h3 id="findings-case2-heading">{translations.ru.keyFindingsCase2Title}</h3>
+        <ul class="list-block" id="findings-case2-list">
+          {translations.ru.keyFindingsCase2.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="method-heading">{translations.ru.methodTitle}</h2>
+
+    <div class="methodology-frame-stack">
+      <div class="info-card methodology-card">
+        <ul class="list-block" id="method-list">
+          {translations.ru.methodSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="brief-grid">
+        {pdfs.map((pdf, index) => (
+          <div class="pdf-card brief-card">
+            <h3 id={`pdf-title-${index}`}>{translations.ru.pdfTitles[index]}</h3>
+            <a href={pdf.file} target="_blank" rel="noopener noreferrer" class="pdf-open">
+              {translations.ru.pdfOpen}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ translations }}>
+    const i18n = translations;
+    const LANG_KEY = "lang";
+
+    const staticTextFields = [
+      ["overview-heading", "overviewTitle"],
+      ["findings-heading", "keyFindingsTitle"],
+      ["findings-case1-heading", "keyFindingsCase1Title"],
+      ["findings-case2-heading", "keyFindingsCase2Title"],
+      ["maps-heading", "maps"],
+      ["method-heading", "methodTitle"]
+    ];
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function fillListElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        })
+      );
+    }
+
+    function fillParagraphElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          return p;
+        })
+      );
+    }
+
+    function applyIndexedTitles(prefix, titles) {
+      titles.forEach((title, index) => {
+        setText(`${prefix}-${index}`, title);
+      });
+    }
+
+    function applyPageCopy(lang) {
+      const t = i18n[lang];
+      if (!t) return;
+
+      for (const [id, key] of staticTextFields) {
+        setText(id, t[key]);
+      }
+
+      fillParagraphElement("overview-text", t.overviewPoints);
+      fillListElement("findings-case1-list", t.keyFindingsCase1);
+      fillListElement("findings-case2-list", t.keyFindingsCase2);
+      fillListElement("method-list", t.methodSteps);
+
+      applyIndexedTitles("image-title", t.imageTitles);
+      applyIndexedTitles("pdf-title", t.pdfTitles);
+
+      document.querySelectorAll(".pdf-open").forEach((el) => {
+        el.textContent = t.pdfOpen;
+      });
+    }
+
+    function initCasePage() {
+      applyPageCopy(localStorage.getItem(LANG_KEY) || "ru");
+
+      window.addEventListener("languageChanged", (event) => {
+        applyPageCopy(event.detail.lang);
+      });
+    }
+
+    initCasePage();
+  </script>
+</SiteLayout2>

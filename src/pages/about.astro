@@ -1,6 +1,6 @@
 ---
 /**
- * About / profile page — not a GIS case page. Content order: bio cards → gallery → portfolio PDF → notes → articles.
+ * About / profile page — not a GIS case page. Content order: bio cards → gallery → portfolio → articles.
  */
 import SiteLayout2 from "../layouts/SiteLayout2.astro";
 
@@ -34,12 +34,6 @@ const content = {
     galleryTitles: ["Вечная мерзлота, NCSCDv2", "Какао-бобы, ESG-риск", "Топография света, VIIRS data", "LTE в Африке, opencellid"],
     docsTitle: "Портфолио",
     docsOpen: "Открыть PDF",
-    notesTitle: "Заметки",
-    notes: [
-      "Готов к переезду",
-      "Зона интересов 12°-18° N; 15° W - 10° E, Дакар - Бамако - Уагадугу - Ниамей",
-      "Предпочтение работе в поле"
-    ],
     booksTitle: "Избранные статьи",
     booksOpen: "Открыть файл",
     books: [
@@ -75,12 +69,6 @@ const content = {
     galleryTitles: ["Permafrost, NCSCDv2", "Deforestation and ESG-risk", "Thopography of Human Light, VIIRS data", "Africa LTE, OenCellID data"],
     docsTitle: "Portfolio",
     docsOpen: "Open PDF",
-    notesTitle: "Notes",
-    notes: [
-      "Ready to relocate",
-      "Area of interest: 12°–18° N; 15° W – 10° E (Dakar – Bamako – Ouagadougou – Niamey)",
-      "Preference for field work"
-    ],
     booksTitle: "Selected Articles",
     booksOpen: "Open file",
     books: [
@@ -116,12 +104,6 @@ const content = {
     galleryTitles: ["Permafrost, NCSCDv2", "Deforestation and ESG-risk", "Thopography of Human Light, VIIRS data", "Africa LTE, OenCellID data"],
     docsTitle: "Portfolio",
     docsOpen: "Ouvrir le PDF",
-    notesTitle: "Remarques",
-    notes: [
-      "Prêt à se relocaliser",
-      "Zone d’intérêt : 12°–18° N ; 15° O – 10° E. Dakar – Bamako – Ouagadougou – Niamey",
-      "Préférence pour le travail de terrain"
-    ],
     booksTitle: "Articles sélectionnés",
     booksOpen: "Ouvrir le fichier",
     books: [
@@ -152,7 +134,11 @@ const gallery = [
   { src: "/assets/about/images/portfolio4.png" }
 ];
 
-const docs = [{ file: "/assets/about/docs/cv.pdf" }];
+const portfolioPdfs = [
+  { lang: "rus", file: "/assets/about/portfolio_ru.pdf" },
+  { lang: "eng", file: "/assets/about/portfolio_en.pdf" },
+  { lang: "fr", file: "/assets/about/portfolio_fr.pdf" }
+];
 function toOptimized(src) {
   return src.replace("/assets/", "/assets_optimized/").replace(/\.(png|jpg|jpeg)$/i, ".webp");
 }
@@ -242,10 +228,51 @@ function toOptimized(src) {
       text-decoration: none;
     }
 
-    .docs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+    .portfolio-block {
+      background: var(--about-surface);
+      border: 1px solid var(--about-border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .portfolio-block h2 {
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--about-line);
+      color: var(--about-heading);
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .portfolio-pdf-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .portfolio-pdf-link {
+      display: inline-block;
+      width: auto;
+      max-width: 100%;
+      color: var(--about-link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
     }
 
     .doc-card {
@@ -270,36 +297,6 @@ function toOptimized(src) {
       font-weight: 600;
       text-decoration: none;
       font-size: 14px;
-    }
-
-    .notes-block {
-      background: var(--about-surface);
-      border: 1px solid var(--about-border);
-      border-radius: 18px;
-      padding: 22px 24px;
-      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
-    }
-
-    .notes-block h2 {
-      margin: 0 0 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--about-line);
-      color: var(--about-heading);
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-
-    .notes-block ul {
-      margin: 0;
-      padding-left: 1.25rem;
-      line-height: 1.85;
-      color: var(--about-text);
-      font-size: 15px;
-      list-style-type: disc;
-    }
-
-    .notes-block li {
-      margin-bottom: 6px;
     }
 
     .books-block {
@@ -343,7 +340,9 @@ function toOptimized(src) {
     .about-card p,
     .gallery-caption,
     .article-title,
-    .doc-card h3 {
+    .doc-card h3,
+    .portfolio-block h2,
+    .portfolio-pdf-link {
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -351,23 +350,29 @@ function toOptimized(src) {
     @media (max-width: 900px) {
       .about-grid,
       .gallery-grid,
-      .docs-grid,
       .books-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .portfolio-pdf-list {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
     }
 
     @media (max-width: 640px) {
       .about-grid,
       .gallery-grid,
-      .docs-grid,
       .books-grid {
         gap: 16px;
       }
 
       .about-card,
       .doc-card,
-      .notes-block,
+      .portfolio-block,
       .books-block {
         padding: 18px 16px;
         border-radius: 14px;
@@ -379,14 +384,13 @@ function toOptimized(src) {
 
       .about-card h2,
       .doc-card h3,
-      .notes-block h2,
+      .portfolio-block h2,
       .books-block h2 {
         font-size: 20px;
         line-height: 1.2;
       }
 
       .about-card p,
-      .notes-block ul,
       .article-title,
       .gallery-caption {
         font-size: 15px;
@@ -434,29 +438,23 @@ function toOptimized(src) {
       </div>
     </section>
 
-    <!-- Portfolio PDF -->
+    <!-- Portfolio -->
     <section class="about-section">
-      <div class="docs-grid">
-        {docs.map((doc, index) => (
-          <div class="doc-card">
-            <h3 id={`doc-title-${index}`}>{content.ru.docsTitle}</h3>
-            <a href={doc.file} target="_blank" rel="noopener noreferrer" id={`doc-open-${index}`}>
-              {content.ru.docsOpen}
+      <div class="portfolio-block">
+        <h2 id="portfolio-title">{content.ru.docsTitle}</h2>
+        <div class="portfolio-pdf-list">
+          {portfolioPdfs.map((pdf) => (
+            <a
+              href={pdf.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="portfolio-pdf-link"
+              id={`portfolio-open-${pdf.lang}`}
+            >
+              {content.ru.docsOpen} ({pdf.lang})
             </a>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Notes -->
-    <section class="about-section">
-      <div class="notes-block">
-        <h2 id="notes-title">{content.ru.notesTitle}</h2>
-        <ul id="notes-list">
-          {content.ru.notes.map((note) => (
-            <li>{note}</li>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
 
@@ -481,25 +479,13 @@ function toOptimized(src) {
     </section>
   </div>
 
-  <script define:vars={{ content }}>
+  <script define:vars={{ content, portfolioPdfs }}>
     const i18n = content;
     const LANG_KEY = "lang";
 
     function setText(id, text) {
       const el = document.getElementById(id);
       if (el) el.textContent = text;
-    }
-
-    function fillNotesList(items) {
-      const root = document.getElementById("notes-list");
-      if (!root) return;
-      root.replaceChildren(
-        ...items.map((text) => {
-          const li = document.createElement("li");
-          li.textContent = text;
-          return li;
-        })
-      );
     }
 
     function applyAboutCopy(lang) {
@@ -515,15 +501,10 @@ function toOptimized(src) {
         setText(`gallery-title-${index}`, title);
       });
 
-      document.querySelectorAll("[id^='doc-title-']").forEach((el) => {
-        el.textContent = t.docsTitle;
+      setText("portfolio-title", t.docsTitle);
+      portfolioPdfs.forEach((pdf) => {
+        setText(`portfolio-open-${pdf.lang}`, `${t.docsOpen} (${pdf.lang})`);
       });
-      document.querySelectorAll("[id^='doc-open-']").forEach((el) => {
-        el.textContent = t.docsOpen;
-      });
-
-      setText("notes-title", t.notesTitle);
-      fillNotesList(t.notes);
 
       setText("books-title", t.booksTitle);
 

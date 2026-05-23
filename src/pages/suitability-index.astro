@@ -1,0 +1,550 @@
+---
+/**
+ * Ouagadougou — agricultural suitability. Compact public view (structure aligned with dakar.astro).
+ */
+import SiteLayout2 from "../layouts/SiteLayout2.astro";
+
+const pageTranslations = {
+  ru: {
+    title: "Suitability Index",
+    subtitle:
+      "Пилотный GIS-кейс для оценки сельскохозяйственной пригодности территорий. Suitability Index показывает, как открытые климатические, почвенные, рельефные и land-cover данные можно использовать для построения обзорных карт потенциальной пригодности культур: peanut suitability для Сенегала и potato suitability для Беларуси."
+  },
+  en: {
+    title: "Suitability Index",
+    subtitle:
+      "Pilot GIS case for assessing agricultural suitability. Suitability Index shows how open climate, soil, terrain and land-cover data can be used to build overview maps of potential crop suitability: peanut suitability for Senegal and potato suitability for Belarus."
+  },
+  fr: {
+    title: "Indice d'aptitude",
+    subtitle:
+      "Cas pilote SIG pour l'évaluation de l'aptitude agricole des territoires. Suitability Index montre comment des données ouvertes sur le climat, les sols, le relief et l'occupation du sol peuvent être utilisées pour produire des cartes générales d'aptitude potentielle des cultures : peanut suitability pour le Sénégal et potato suitability pour le Bélarus."
+  }
+};
+
+const images = [
+  { src: "/assets/suitability-index/images/peanut_suitability.png" },
+  { src: "/assets/suitability-index/images/potato_suitability.png" }
+];
+
+function toOptimized(src) {
+  return src.replace("/assets/", "/assets_optimized/").replace(/\.(png|jpg|jpeg)$/i, ".webp");
+}
+
+const pdfs = [
+  { file: "/assets/suitability-index/pdf/peanut_suitability.pdf" },
+  { file: "/assets/suitability-index/pdf/potato_suitability.pdf" }
+];
+
+const translations = {
+  ru: {
+    overviewTitle: "Обзор подхода",
+    overviewPoints: [
+      "Кейс оценивает, как природные и земельные условия распределены относительно требований конкретной культуры. Цель - выявить территории с высоким потенциалом выращивания, региональные ядра пригодности, ограничения по климату, почвам, рельефу и типу земного покрова. Результат не является официальной агрономической моделью урожайности или ground-truth валидацией, а представляет собой open-data crop suitability proxy для пространственного анализа, портфолио и первичного территориального сравнения."
+    ],
+    maps: "Карты",
+    imageTitles: ["Peanut Suitability Index — Сенегал", "Potato Suitability Index — Беларусь"],
+    keyFindingsTitle: "Пример результатов",
+    keyFindingsCase1Title: "Sample findings — Peanut Suitability",
+    keyFindingsCase2Title: "Sample findings — Potato Suitability",
+    keyFindingsCase1: [
+      "High-suitability threshold: ≥ 0.70",
+      "Площадь зон высокой пригодности: 28.9K km²",
+      "Доля зон высокой пригодности: 14.7% of Senegal",
+      "Крупнейшая площадь high-suitability zones: 5.9K km², Kaffrine Region",
+      "Наибольший mean suitability index: 0.776, Kaolack Region",
+      "Основной spatial pattern: центрально-западный peanut belt Senegal, включая Kaolack, Kaffrine, Diourbel и Thiès"
+    ],
+    keyFindingsCase2: [
+      "High-suitability threshold: ≥ 0.70",
+      "Площадь зон высокой пригодности: 60.2K km²",
+      "Доля зон высокой пригодности: 29.1% of Belarus",
+      "Крупнейшая площадь high-suitability zones: 12.9K km², Minsk Region",
+      "Наибольший mean suitability index: 0.496, Grodno Region",
+      "Основной spatial pattern: западная и центральная Беларусь, с более слабой пригодностью на периферийных участках"
+    ],
+    methodTitle: "Методологическая рамка",
+    methodSteps: [
+      "Workflow объединяет открытые климатические данные WorldClim 2.1, почвенные показатели SoilGrids, land-cover классификацию ESA WorldCover 2021 и DEM-данные OpenTopography. Для каждой культуры задаются собственные crop-specific ecological ranges: температурные и осадочные BIO-переменные, pH, содержание песка, глины, органического углерода, тип земного покрова и уклон. Сырые значения переводятся в сопоставимые единицы, затем нормализуются в score от 0 до 1 через suitability response functions. Далее отдельные показатели собираются в climate score, soil score, land-cover score и slope score, после чего формируется итоговый Suitability Index. Пиксели со значением ≥ 0.70 выделяются как high-suitability zones, а финальная статистика рассчитывается по стране и регионам. Метод не предсказывает урожайность напрямую, а создаёт GIS-ready suitability proxy для выявления пространственных закономерностей, сравнения регионов и подготовки картографических outputs."
+    ],
+    pdfTitles: [
+      "Peanut Suitability Index — Сенегал",
+      "Potato Suitability Index — Беларусь"
+    ],
+    pdfOpen: "Открыть PDF"
+  },
+
+  en: {
+    overviewTitle: "Case overview",
+    overviewPoints: [
+      "The case evaluates how natural and land-use conditions are distributed in relation to the ecological requirements of a specific crop. The goal is to identify high-potential cultivation zones, regional suitability cores, and limitations related to climate, soils, terrain and land cover. The result is not an official agronomic yield model or ground-truth validation, but an open-data crop suitability proxy for spatial analysis, portfolio presentation and preliminary regional comparison."
+    ],
+    maps: "Maps",
+    imageTitles: ["Peanut Suitability Index — Senegal", "Potato Suitability Index — Belarus"],
+    keyFindingsTitle: "Sample findings",
+    keyFindingsCase1Title: "Sample findings — Peanut Suitability",
+    keyFindingsCase2Title: "Sample findings — Potato Suitability",
+    keyFindingsCase1: [
+      "High-suitability threshold: ≥ 0.70",
+      "High-suitability area: 28.9K km²",
+      "High-suitability share: 14.7% of Senegal",
+      "Largest high-suitability area: 5.9K km², Kaffrine Region",
+      "Highest mean suitability index: 0.776, Kaolack Region",
+      "Main spatial pattern: the central-western peanut belt of Senegal, including Kaolack, Kaffrine, Diourbel and Thiès"
+    ],
+    keyFindingsCase2: [
+      "High-suitability threshold: ≥ 0.70",
+      "High-suitability area: 60.2K km²",
+      "High-suitability share: 29.1% of Belarus",
+      "Largest high-suitability area: 12.9K km², Minsk Region",
+      "Highest mean suitability index: 0.496, Grodno Region",
+      "Main spatial pattern: western and central Belarus, with weaker suitability across peripheral areas"
+    ],
+    methodTitle: "Methodological frame",
+    methodSteps: [
+      "The workflow combines open climate data from WorldClim 2.1, soil indicators from SoilGrids, ESA WorldCover 2021 land-cover classification and DEM data from OpenTopography. For each crop, crop-specific ecological ranges are defined: temperature and precipitation BIO variables, pH, sand content, clay content, soil organic carbon, land-cover type and slope. Raw values are converted into comparable units and then normalized into 0–1 scores using suitability response functions. Individual indicators are then combined into climate score, soil score, land-cover score and slope score, after which the final Suitability Index is calculated. Pixels with values ≥ 0.70 are classified as high-suitability zones, and final statistics are calculated at country and regional levels. The method does not directly predict yield, but creates a GIS-ready suitability proxy for identifying spatial patterns, comparing regions and producing cartographic outputs."
+    ],
+    pdfTitles: [
+      "Peanut Suitability Index — Senegal",
+      "Potato Suitability Index — Belarus"
+    ],
+    pdfOpen: "Open PDF"
+  },
+
+  fr: {
+    overviewTitle: "Vue d'ensemble",
+    overviewPoints: [
+      "Le cas évalue la distribution des conditions naturelles et d'occupation du sol par rapport aux exigences écologiques d'une culture donnée. L'objectif est d'identifier les zones à fort potentiel de culture, les noyaux régionaux d'aptitude, ainsi que les contraintes liées au climat, aux sols, au relief et au type de couverture terrestre. Le résultat n'est pas un modèle agronomique officiel de rendement ni une validation de terrain, mais un open-data crop suitability proxy destiné à l'analyse spatiale, à la présentation de portfolio et à la comparaison régionale préliminaire."
+    ],
+    maps: "Cartes",
+    imageTitles: ["Peanut Indice d'aptitude — Sénégal", "Potato Indice d'aptitude — Bélarus"],
+    keyFindingsTitle: "Résultats exemple",
+    keyFindingsCase1Title: "Sample findings — Peanut Suitability",
+    keyFindingsCase2Title: "Sample findings — Potato Suitability",
+    keyFindingsCase1: [
+      "High-suitability threshold: ≥ 0.70",
+      "High-suitability area: 28.9K km²",
+      "High-suitability share: 14.7% of Senegal",
+      "Largest high-suitability area: 5.9K km², Kaffrine Region",
+      "Highest mean suitability index: 0.776, Kaolack Region",
+      "Main spatial pattern: la ceinture arachidière du centre-ouest du Sénégal, incluant Kaolack, Kaffrine, Diourbel et Thiès"
+    ],
+    keyFindingsCase2: [
+      "High-suitability threshold: ≥ 0.70",
+      "High-suitability area: 60.2K km²",
+      "High-suitability share: 29.1% of Belarus",
+      "Largest high-suitability area: 12.9K km², Minsk Region",
+      "Highest mean suitability index: 0.496, Grodno Region",
+      "Main spatial pattern: l'ouest et le centre du Bélarus, avec une aptitude plus faible dans les zones périphériques"
+    ],
+    methodTitle: "Cadre méthodologique",
+    methodSteps: [
+      "Le workflow combine les données climatiques ouvertes de WorldClim 2.1, les indicateurs pédologiques de SoilGrids, la classification d'occupation du sol ESA WorldCover 2021 et les données DEM d'OpenTopography. Pour chaque culture, des plages écologiques spécifiques sont définies : variables BIO de température et de précipitation, pH, teneur en sable, teneur en argile, carbone organique du sol, type d'occupation du sol et pente. Les valeurs brutes sont converties en unités comparables, puis normalisées en scores de 0 à 1 à l'aide de suitability response functions. Les indicateurs individuels sont ensuite agrégés en climate score, soil score, land-cover score et slope score, avant le calcul du Suitability Index final. Les pixels dont la valeur est ≥ 0.70 sont classés comme high-suitability zones, puis les statistiques finales sont calculées à l'échelle nationale et régionale. La méthode ne prédit pas directement le rendement agricole, mais produit un GIS-ready suitability proxy pour identifier des structures spatiales, comparer des régions et générer des outputs cartographiques."
+    ],
+    pdfTitles: [
+      "Peanut Indice d'aptitude — Sénégal",
+      "Potato Indice d'aptitude — Bélarus"
+    ],
+    pdfOpen: "Ouvrir le PDF"
+  }
+};
+---
+
+<SiteLayout2 pageTranslations={pageTranslations}>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .block {
+      --case-border: #d9e1ea;
+      --case-surface: rgba(255, 255, 255, 0.96);
+      --case-surface-muted: #fbfdff;
+      --case-heading: #1d3d67;
+      --case-subheading: #284a73;
+      --case-text: #425b78;
+      --case-muted: #5d6f86;
+      --case-link: #174b87;
+
+      background: var(--case-surface);
+      padding: 26px 24px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      border: 1px solid var(--case-border);
+      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
+      overflow: hidden;
+    }
+
+    .block:first-of-type {
+      margin-top: 0;
+    }
+
+    .block h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8edf3;
+      color: var(--case-heading);
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .list-block {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--case-text);
+      line-height: 1.8;
+      list-style-type: disc;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: var(--case-text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .overview-text p {
+      margin: 0 0 10px;
+    }
+
+    .overview-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .image-card {
+      background: #fff;
+      border: 1px solid #dde5ed;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .image-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--case-muted);
+    }
+
+    .image-caption a {
+      color: var(--case-link);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .methodology-frame-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .methodology-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .methodology-card ul,
+    .methodology-card .list-block {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .methodology-card li,
+    .methodology-card .list-block li {
+      margin: 0;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .brief-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .pdf-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .pdf-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .pdf-card a {
+      color: var(--case-link);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .findings-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .findings-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .block li,
+    .image-caption a,
+    .pdf-card h3,
+    .findings-card h3 {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .image-grid,
+      .findings-grid,
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .block {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .block h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .pdf-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+
+      .pdf-card,
+      .info-card,
+      .findings-card {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .findings-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+
+  <div class="block">
+    <h2 id="overview-heading">{translations.ru.overviewTitle}</h2>
+    <div class="overview-text" id="overview-text">
+      {translations.ru.overviewPoints.map((item) => (
+        <p>{item}</p>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="maps-heading">{translations.ru.maps}</h2>
+
+    <div class="image-grid">
+      {images.map((item, index) => (
+        <div class="image-card">
+          <a href={item.src} target="_blank" rel="noopener noreferrer">
+            <img
+              src={toOptimized(item.src)}
+              style="width: 100%; height: auto;"
+              alt={`ouagadougou-map-${index + 1}`}
+            />
+          </a>
+          <div class="image-caption">
+            <a href={item.src} target="_blank" rel="noopener noreferrer" id={`image-title-${index}`}>
+              {translations.ru.imageTitles[index]}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="findings-heading">{translations.ru.keyFindingsTitle}</h2>
+
+    <div class="findings-grid">
+      <div class="findings-card">
+        <h3 id="findings-case1-heading">{translations.ru.keyFindingsCase1Title}</h3>
+        <ul class="list-block" id="findings-case1-list">
+          {translations.ru.keyFindingsCase1.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="findings-card">
+        <h3 id="findings-case2-heading">{translations.ru.keyFindingsCase2Title}</h3>
+        <ul class="list-block" id="findings-case2-list">
+          {translations.ru.keyFindingsCase2.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="method-heading">{translations.ru.methodTitle}</h2>
+
+    <div class="methodology-frame-stack">
+      <div class="info-card methodology-card">
+        <ul class="list-block" id="method-list">
+          {translations.ru.methodSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="brief-grid">
+        {pdfs.map((pdf, index) => (
+          <div class="pdf-card brief-card">
+            <h3 id={`pdf-title-${index}`}>{translations.ru.pdfTitles[index]}</h3>
+            <a href={pdf.file} target="_blank" rel="noopener noreferrer" class="pdf-open">
+              {translations.ru.pdfOpen}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ translations }}>
+    const i18n = translations;
+    const LANG_KEY = "lang";
+
+    const staticTextFields = [
+      ["overview-heading", "overviewTitle"],
+      ["findings-heading", "keyFindingsTitle"],
+      ["findings-case1-heading", "keyFindingsCase1Title"],
+      ["findings-case2-heading", "keyFindingsCase2Title"],
+      ["maps-heading", "maps"],
+      ["method-heading", "methodTitle"]
+    ];
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function fillListElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        })
+      );
+    }
+
+    function fillParagraphElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          return p;
+        })
+      );
+    }
+
+    function applyIndexedTitles(prefix, titles) {
+      titles.forEach((title, index) => {
+        setText(`${prefix}-${index}`, title);
+      });
+    }
+
+    function applyPageCopy(lang) {
+      const t = i18n[lang];
+      if (!t) return;
+
+      for (const [id, key] of staticTextFields) {
+        setText(id, t[key]);
+      }
+
+      fillParagraphElement("overview-text", t.overviewPoints);
+      fillListElement("findings-case1-list", t.keyFindingsCase1);
+      fillListElement("findings-case2-list", t.keyFindingsCase2);
+      fillListElement("method-list", t.methodSteps);
+
+      applyIndexedTitles("image-title", t.imageTitles);
+      applyIndexedTitles("pdf-title", t.pdfTitles);
+
+      document.querySelectorAll(".pdf-open").forEach((el) => {
+        el.textContent = t.pdfOpen;
+      });
+    }
+
+    function initCasePage() {
+      applyPageCopy(localStorage.getItem(LANG_KEY) || "ru");
+
+      window.addEventListener("languageChanged", (event) => {
+        applyPageCopy(event.detail.lang);
+      });
+    }
+
+    initCasePage();
+  </script>
+</SiteLayout2>

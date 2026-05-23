@@ -24,25 +24,20 @@
     "width": 1600,
     "height": 2000
   },
-  "/assets/bamako/images/commodity_type_distance.png": {
-    "optimizedUrl": "/assets_optimized/bamako/images/commodity_type_distance.webp",
-    "width": 1600,
-    "height": 1470
+  "/assets/healthcare-access/images/dakar_healthcare_access.png": {
+    "optimizedUrl": "/assets_optimized/healthcare-access/images/dakar_healthcare_access.webp",
+    "width": 1080,
+    "height": 1440
   },
-  "/assets/bamako/images/local_clustering.png": {
-    "optimizedUrl": "/assets_optimized/bamako/images/local_clustering.webp",
-    "width": 1600,
-    "height": 1470
+  "/assets/hotspots/images/aleppo_hotspots.png": {
+    "optimizedUrl": "/assets_optimized/hotspots/images/aleppo_hotspots.webp",
+    "width": 1080,
+    "height": 1920
   },
-  "/assets/dakar/images/health_distance.png": {
-    "optimizedUrl": "/assets_optimized/dakar/images/health_distance.webp",
-    "width": 1600,
-    "height": 1479
-  },
-  "/assets/dakar/images/health_score.png": {
-    "optimizedUrl": "/assets_optimized/dakar/images/health_score.webp",
-    "width": 1600,
-    "height": 1479
+  "/assets/hotspots/images/mali_hotspots.png": {
+    "optimizedUrl": "/assets_optimized/hotspots/images/mali_hotspots.webp",
+    "width": 1080,
+    "height": 1920
   },
   "/assets/humanitarian/images/mission1a.png": {
     "optimizedUrl": "/assets_optimized/humanitarian/images/mission1a.webp",
@@ -104,34 +99,24 @@
     "width": 728,
     "height": 518
   },
-  "/assets/niamey/images/flood_risk_index.png": {
-    "optimizedUrl": "/assets_optimized/niamey/images/flood_risk_index.webp",
-    "width": 1600,
-    "height": 1479
+  "/assets/sand-pressure/images/nouakchott_sand_pressure.png": {
+    "optimizedUrl": "/assets_optimized/sand-pressure/images/nouakchott_sand_pressure.webp",
+    "width": 1080,
+    "height": 1440
   },
-  "/assets/niamey/images/ndwi.png": {
-    "optimizedUrl": "/assets_optimized/niamey/images/ndwi.webp",
-    "width": 1600,
-    "height": 1479
+  "/assets/suitability-index/images/peanut_suitability.png": {
+    "optimizedUrl": "/assets_optimized/suitability-index/images/peanut_suitability.webp",
+    "width": 1080,
+    "height": 1440
   },
-  "/assets/niamey/images/niamey.png": {
-    "optimizedUrl": "/assets_optimized/niamey/images/niamey.webp",
-    "width": 1600,
-    "height": 1479
+  "/assets/suitability-index/images/potato_suitability.png": {
+    "optimizedUrl": "/assets_optimized/suitability-index/images/potato_suitability.webp",
+    "width": 1080,
+    "height": 1440
   },
-  "/assets/niamey/images/niamey2.png": {
-    "optimizedUrl": "/assets_optimized/niamey/images/niamey2.webp",
-    "width": 1600,
-    "height": 1479
-  },
-  "/assets/ouagadougou/images/cellid.png": {
-    "optimizedUrl": "/assets_optimized/ouagadougou/images/cellid.webp",
-    "width": 1600,
-    "height": 1479
-  },
-  "/assets/ouagadougou/images/cellid2.png": {
-    "optimizedUrl": "/assets_optimized/ouagadougou/images/cellid2.webp",
-    "width": 1600,
-    "height": 1478
+  "/assets/water-access/images/niamey_water_access.png": {
+    "optimizedUrl": "/assets_optimized/water-access/images/niamey_water_access.webp",
+    "width": 1080,
+    "height": 1440
   }
 }

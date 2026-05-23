@@ -1,0 +1,541 @@
+---
+/**
+ * Water access. Compact public view (structure aligned with dakar.astro).
+ */
+import SiteLayout2 from "../layouts/SiteLayout2.astro";
+
+const pageTranslations = {
+  ru: {
+    title: "Water Access",
+    subtitle:
+      "Пилотный GIS-кейс по оценке пространственного приоритета доступа к водной инфраструктуре. Water Access Priority pilot показывает, как открытые данные, population grid, mapped water points и walking network могут быть использованы для построения карты приоритетных зон, метрик доступности и field brief, адаптируемых для других городов и регионов."
+  },
+  en: {
+    title: "Water Access",
+    subtitle:
+      "A pilot GIS case for assessing spatial priority of access to water infrastructure. The Water Access Priority pilot shows how open data, population grids, mapped water points, and walking networks can be used to produce priority-zone maps, accessibility metrics, and field briefs adaptable to other cities and regions."
+  },
+  fr: {
+    title: "Accès à l'eau",
+    subtitle:
+      "Un cas pilote SIG pour évaluer la priorité spatiale d'accès aux infrastructures d'eau. Le pilote Water Access Priority montre comment les données ouvertes, les grilles de population, les points d'eau cartographiés et les réseaux piétons peuvent être utilisés pour produire des cartes de zones prioritaires, des métriques d'accessibilité et des notes de terrain adaptables à d'autres villes et régions."
+  }
+};
+
+const images = [
+  { src: "/assets/water-access/images/niamey_water_access.png" },
+  { src: "/assets/water-access/images/ndwi.png" }
+];
+
+function toOptimized(src) {
+  return src.replace("/assets/", "/assets_optimized/").replace(/\.(png|jpg|jpeg)$/i, ".webp");
+}
+
+const pdfs = [
+  { file: "/assets/water-access/pdf/niamey_water_access.pdf" },
+  { file: "/assets/water-access/pdf/niamey_water_access2.pdf" }
+];
+
+const translations = {
+  ru: {
+    overviewTitle: "Обзор подхода",
+    overviewPoints: [
+      "Кейс оценивает, как mapped water points расположены относительно населения, городской ткани и уличной сети. Основная задача — показать, какие зоны имеют более слабый пеший доступ к водной инфраструктуре, где население находится дальше от ближайших mapped water points, а также где ближайшие водные точки связаны с более высокой относительной нагрузкой. Результат не является официальной оценкой покрытия водоснабжением, качества воды или работоспособности инфраструктуры, а работает как OSM-based water-access priority proxy для пространственного анализа и планирования полевой проверки."
+    ],
+    maps: "Карты",
+    imageTitles: ["Water Access — Ниамей", "Water Access — Ниамей2"],
+    keyFindingsTitle: "Пример результатов",
+    keyFindingsCase1Title: "Sample findings — Niamey Water Access",
+    keyFindingsCase2Title: "Пример результатов — кейс 2",
+    keyFindingsCase1: [
+      "Mapped water points: 162",
+      "Analyzed population within selected AOI: ~1.21M people",
+      "Median walking time to nearest mapped water point: 22.85 min",
+      "Population beyond 15 min walking-time proxy: 49.5%",
+      "Very high priority population: ~163.8K people",
+      "Very high priority area: 69.47 km²"
+    ],
+    keyFindingsCase2: [
+      "Пример метрики 1 (placeholder)",
+      "Пример метрики 2 (placeholder)",
+      "Пример вывода по зонам (placeholder)"
+    ],
+    methodTitle: "Методологическая рамка",
+    methodSteps: [
+      "Workflow объединяет открытые пространственные данные, сетку населения, mapped water points и время перемещения по walking network. Водная инфраструктура извлекается из OpenStreetMap по выбранным water-related tags, а спрос населения представляется регулярной 300-метровой population grid внутри urban mask. Для каждой ячейки населения рассчитывается walking time до ближайшей mapped water point по уличной сети. Дополнительно для каждой водной точки оценивается relative pressure на основе населения в радиусе 500 м и 1000 м. Финальный Water Access Priority Index объединяет нормализованное walking-network time и relative pressure class ближайшей водной точки. Сырые значения индекса сохраняются как технический результат, а итоговые priority classes используются для картографической интерпретации, сравнения зон и подготовки GIS-ready outputs."
+    ],
+    pdfTitles: [
+      "Water Access — Ниамей",
+      "Water Access — Ниамей"
+    ],
+    pdfOpen: "Открыть PDF"
+  },
+
+  en: {
+    overviewTitle: "Case overview",
+    overviewPoints: [
+      "The case assesses how mapped water points are located relative to population, urban fabric, and the street network. The main goal is to identify areas with weaker pedestrian access to water infrastructure, zones where population is farther from the nearest mapped water points, and cells where the nearest water point is associated with higher relative pressure. The result is not an official assessment of water-service coverage, water quality, or infrastructure functionality, but an OSM-based water-access priority proxy for spatial analysis and field-verification planning."
+    ],
+    maps: "Maps",
+    imageTitles: ["Water Access — Niamey", "Water Access — Niamey2"],
+    keyFindingsTitle: "Sample findings",
+    keyFindingsCase1Title: "Sample findings — Niamey Water Access",
+    keyFindingsCase2Title: "Sample findings — case 2",
+    keyFindingsCase1: [
+      "Mapped water points: 162",
+      "Analyzed population within selected AOI: ~1.21M people",
+      "Median walking time to nearest mapped water point: 22.85 min",
+      "Population beyond 15 min walking-time proxy: 49.5%",
+      "Very high priority population: ~163.8K people",
+      "Very high priority area: 69.47 km²"
+    ],
+    keyFindingsCase2: [
+      "Sample metric 1 (placeholder)",
+      "Sample metric 2 (placeholder)",
+      "Sample zone insight (placeholder)"
+    ],
+    methodTitle: "Methodological frame",
+    methodSteps: [
+      "The workflow combines open spatial data, a population grid, mapped water points, and travel time across the urban walking network. Water infrastructure is extracted from OpenStreetMap using selected water-related tags, while population demand is represented through a regular 300 m population grid within an urban mask. For each population cell, the model estimates walking time to the nearest mapped water point using the street network. In addition, each water point receives a relative pressure estimate based on nearby population within 500 m and 1000 m buffers. The final Water Access Priority Index combines normalized walking-network time and the relative pressure class of the nearest mapped water point. Raw index values are preserved as the technical model output, while final priority classes are used for cartographic interpretation, zone comparison, and GIS-ready outputs."
+    ],
+    pdfTitles: [
+      "Water Access — Niamey",
+      "Water Access — Niamey"
+    ],
+    pdfOpen: "Open PDF"
+  },
+
+  fr: {
+    overviewTitle: "Vue d'ensemble",
+    overviewPoints: [
+      "Ce cas évalue la localisation des points d'eau cartographiés par rapport à la population, au tissu urbain et au réseau viaire. L'objectif principal est d'identifier les zones ayant une accessibilité piétonne plus faible aux infrastructures d'eau, les secteurs où la population est plus éloignée des points d'eau cartographiés les plus proches, ainsi que les cellules où le point d'eau le plus proche est associé à une pression relative plus élevée. Le résultat ne constitue pas une évaluation officielle de la couverture du service d'eau, de la qualité de l'eau ou du fonctionnement des infrastructures, mais un proxy de priorité d'accès à l'eau basé sur OpenStreetMap pour l'analyse spatiale et la planification de vérifications de terrain."
+    ],
+    maps: "Cartes",
+    imageTitles: ["Accès à l'eau — Niamey", "Accès à l'eau — Niamey2"],
+    keyFindingsTitle: "Résultats exemple",
+    keyFindingsCase1Title: "Sample findings — Niamey Water Access",
+    keyFindingsCase2Title: "Résultats exemple — cas 2",
+    keyFindingsCase1: [
+      "Points d'eau cartographiés : 162",
+      "Population analysée dans l'AOI sélectionnée : ~1,21M de personnes",
+      "Temps médian jusqu'au point d'eau cartographié le plus proche : 22,85 min",
+      "Population au-delà de 15 min selon le proxy de temps de marche : 49,5 %",
+      "Population en priorité très élevée : ~163,8K personnes",
+      "Surface en priorité très élevée : 69,47 km²"
+    ],
+    keyFindingsCase2: [
+      "Métrique exemple 1 (placeholder)",
+      "Métrique exemple 2 (placeholder)",
+      "Exemple de lecture par zone (placeholder)"
+    ],
+    methodTitle: "Cadre méthodologique",
+    methodSteps: [
+      "Le workflow combine des données spatiales ouvertes, une grille de population, des points d'eau cartographiés et des temps de déplacement sur le réseau piéton urbain. Les infrastructures d'eau sont extraites d'OpenStreetMap à partir de tags liés à l'eau, tandis que la demande de population est représentée par une grille régulière de 300 m à l'intérieur d'un masque urbain. Pour chaque cellule de population, le modèle estime le temps de marche jusqu'au point d'eau cartographié le plus proche en utilisant le réseau viaire. Chaque point d'eau reçoit également une estimation de pression relative fondée sur la population située dans des buffers de 500 m et 1000 m. L'indice final Water Access Priority Index combine le temps de marche normalisé sur le réseau et la classe de pression relative du point d'eau le plus proche. Les valeurs brutes de l'indice sont conservées comme sortie technique, tandis que les classes finales de priorité servent à l'interprétation cartographique, à la comparaison des zones et à l'export de couches SIG prêtes à l'emploi."
+    ],
+    pdfTitles: [
+      "Accès à l'eau — Niamey",
+      "Accès à l'eau — Niamey"
+    ],
+    pdfOpen: "Ouvrir le PDF"
+  }
+};
+---
+
+<SiteLayout2 pageTranslations={pageTranslations}>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .block {
+      --case-border: #d9e1ea;
+      --case-surface: rgba(255, 255, 255, 0.96);
+      --case-surface-muted: #fbfdff;
+      --case-heading: #1d3d67;
+      --case-subheading: #284a73;
+      --case-text: #425b78;
+      --case-muted: #5d6f86;
+      --case-link: #174b87;
+
+      background: var(--case-surface);
+      padding: 26px 24px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      border: 1px solid var(--case-border);
+      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
+      overflow: hidden;
+    }
+
+    .block:first-of-type {
+      margin-top: 0;
+    }
+
+    .block h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8edf3;
+      color: var(--case-heading);
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .list-block {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--case-text);
+      line-height: 1.8;
+      list-style-type: disc;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: var(--case-text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .overview-text p {
+      margin: 0 0 10px;
+    }
+
+    .overview-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .image-card {
+      background: #fff;
+      border: 1px solid #dde5ed;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .image-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--case-muted);
+    }
+
+    .image-caption a {
+      color: var(--case-link);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .methodology-frame-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .methodology-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .methodology-card ul,
+    .methodology-card .list-block {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .methodology-card li,
+    .methodology-card .list-block li {
+      margin: 0;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .brief-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .pdf-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .pdf-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .pdf-card a {
+      color: var(--case-link);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .findings-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .findings-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .block li,
+    .image-caption a,
+    .pdf-card h3,
+    .findings-card h3 {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .image-grid,
+      .findings-grid,
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .block {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .block h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .pdf-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+
+      .pdf-card,
+      .info-card,
+      .findings-card {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .findings-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+
+  <div class="block">
+    <h2 id="overview-heading">{translations.ru.overviewTitle}</h2>
+    <div class="overview-text" id="overview-text">
+      {translations.ru.overviewPoints.map((item) => (
+        <p>{item}</p>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="maps-heading">{translations.ru.maps}</h2>
+
+    <div class="image-grid">
+      {images.map((item, index) => (
+        <div class="image-card">
+          <a href={item.src} target="_blank" rel="noopener noreferrer">
+            <img
+              src={toOptimized(item.src)}
+              style="width: 100%; height: auto;"
+              alt={`niamey-map-${index + 1}`}
+            />
+          </a>
+          <div class="image-caption">
+            <a href={item.src} target="_blank" rel="noopener noreferrer" id={`image-title-${index}`}>
+              {translations.ru.imageTitles[index]}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="findings-heading">{translations.ru.keyFindingsTitle}</h2>
+
+    <div class="findings-grid">
+      <div class="findings-card">
+        <h3 id="findings-case1-heading">{translations.ru.keyFindingsCase1Title}</h3>
+        <ul class="list-block" id="findings-case1-list">
+          {translations.ru.keyFindingsCase1.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="findings-card">
+        <h3 id="findings-case2-heading">{translations.ru.keyFindingsCase2Title}</h3>
+        <ul class="list-block" id="findings-case2-list">
+          {translations.ru.keyFindingsCase2.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="method-heading">{translations.ru.methodTitle}</h2>
+
+    <div class="methodology-frame-stack">
+      <div class="info-card methodology-card">
+        <ul class="list-block" id="method-list">
+          {translations.ru.methodSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="brief-grid">
+        {pdfs.map((pdf, index) => (
+          <div class="pdf-card brief-card">
+            <h3 id={`pdf-title-${index}`}>{translations.ru.pdfTitles[index]}</h3>
+            <a href={pdf.file} target="_blank" rel="noopener noreferrer" class="pdf-open">
+              {translations.ru.pdfOpen}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ translations }}>
+    const i18n = translations;
+    const LANG_KEY = "lang";
+
+    const staticTextFields = [
+      ["overview-heading", "overviewTitle"],
+      ["findings-heading", "keyFindingsTitle"],
+      ["findings-case1-heading", "keyFindingsCase1Title"],
+      ["findings-case2-heading", "keyFindingsCase2Title"],
+      ["maps-heading", "maps"],
+      ["method-heading", "methodTitle"]
+    ];
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function fillListElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        })
+      );
+    }
+
+    function fillParagraphElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          return p;
+        })
+      );
+    }
+
+    function applyIndexedTitles(prefix, titles) {
+      titles.forEach((title, index) => {
+        setText(`${prefix}-${index}`, title);
+      });
+    }
+
+    function applyPageCopy(lang) {
+      const t = i18n[lang];
+      if (!t) return;
+
+      for (const [id, key] of staticTextFields) {
+        setText(id, t[key]);
+      }
+
+      fillParagraphElement("overview-text", t.overviewPoints);
+      fillListElement("findings-case1-list", t.keyFindingsCase1);
+      fillListElement("findings-case2-list", t.keyFindingsCase2);
+      fillListElement("method-list", t.methodSteps);
+
+      applyIndexedTitles("image-title", t.imageTitles);
+      applyIndexedTitles("pdf-title", t.pdfTitles);
+
+      document.querySelectorAll(".pdf-open").forEach((el) => {
+        el.textContent = t.pdfOpen;
+      });
+    }
+
+    function initCasePage() {
+      applyPageCopy(localStorage.getItem(LANG_KEY) || "ru");
+
+      window.addEventListener("languageChanged", (event) => {
+        applyPageCopy(event.detail.lang);
+      });
+    }
+
+    initCasePage();
+  </script>
+</SiteLayout2>

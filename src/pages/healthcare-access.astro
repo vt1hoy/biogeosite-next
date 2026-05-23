@@ -1,0 +1,547 @@
+---
+/**
+ * Healthcare Access GIS — sample output (Dakar pilot). Compact public view.
+ */
+import SiteLayout2 from "../layouts/SiteLayout2.astro";
+
+const pageTranslations = {
+  ru: {
+    title: "Healthcare Access GIS",
+    subtitle:
+      "Пилотный GIS-кейс по оценке пространственной доступности медицинской инфраструктуры. Healthcare Access pilot показывает, как открытые данные, population grid, медицинские объекты и уличная сеть могут быть использованы для построения карт доступности."
+  },
+  en: {
+    title: "Healthcare Access GIS",
+    subtitle:
+      "A pilot GIS case for assessing spatial access to healthcare infrastructure. The Healthcare Access pilot shows how open data, population grids, healthcare facilities, and street networks can be used to produce accessibility maps."
+  },
+  fr: {
+    title: "SIG d'accessibilité aux soins",
+    subtitle:
+      "Un cas pilote SIG pour évaluer l'accessibilité spatiale aux infrastructures de santé. Le pilote Healthcare Access montre comment les données ouvertes, les grilles de population, les établissements de santé et les réseaux viaires peuvent être utilisés pour produire des cartes d'accessibilité."
+  }
+};
+
+const images = [
+  { src: "/assets/healthcare-access/images/dakar_healthcare_access.png" },
+  { src: "/assets/healthcare-access/images/_health_access.png" }
+];
+
+function toOptimized(src) {
+  return src.replace("/assets/", "/assets_optimized/").replace(/\.(png|jpg|jpeg)$/i, ".webp");
+}
+
+const pdfs = [
+  { file: "/assets/healthcare-access/pdf/dakar_healthcare_access.pdf" },
+  { file: "/assets/healthcare-access/pdf/dakar_healthcare_access2.pdf" }
+];
+
+const translations = {
+  ru: {
+    overviewTitle: "Обзор подхода",
+    overviewPoints: [
+      "Кейс оценивает, как медицинские объекты расположены относительно населения, городской ткани и уличной сети. Основная задача — показать, какие зоны имеют лучшую или более слабую пешую доступность к mapped healthcare facilities, где население находится дальше от ближайших объектов и какие участки могут рассматриваться как приоритетные для дальнейшей проверки. Результат не является оценкой фактического качества медицины, а работает как OSM-based accessibility proxy для пространственного анализа."
+    ],
+    maps: "Карты",
+    imageTitles: [
+      "E2SFCA Healthcare Access — Dakar",
+      "E2SFCA Healthcare Access — Dakar2"
+    ],
+    keyFindingsTitle: "Пример результатов",
+    keyFindingsCase1Title: "Sample findings — Dakar Healthcare Access",
+    keyFindingsCase2Title: "Пример результатов — кейс 2",
+    keyFindingsCase1: [
+      "Analyzed population within selected AOI: ~1.16M people",
+      "98.7% of population is within 45 min on foot",
+      "Median nearest-facility walking time: ~6.6 min",
+      "Low-access core includes ~11.9% of population"
+    ],
+    keyFindingsCase2: [
+      "Медианная дистанция до ближайшего медобъекта в пилотной зоне: ~1.05 км",
+      "25% populated cells находятся в пределах 457 м от ближайшего объекта",
+      "25% populated cells расположены дальше 4.12 км",
+      "Центральная городская ткань обеспечена лучше, чем периферийные зоны"
+    ],
+    methodTitle: "Методологическая рамка",
+    methodSteps: [
+      "Workflow объединяет открытые пространственные данные, сетку населения, медицинские объекты и время перемещения по уличной сети. Объекты здравоохранения классифицируются по типу и получают условную proxy-мощность, а спрос населения представляется регулярной spatial grid. Модель E2SFCA рассчитывает отношение предложения к спросу для каждого объекта и индекс доступности для каждой ячейки населения в пределах заданного travel-time catchment. Сырые значения индекса сохраняются как технический результат, а нормализованный слой используется для картографической интерпретации, сравнения зон и подготовки GIS-ready outputs."
+    ],
+    pdfTitles: [
+      "E2SFCA Healthcare Access — Dakar",
+      "E2SFCA Healthcare Access — "
+    ],
+    pdfOpen: "Открыть PDF"
+  },
+
+  en: {
+    overviewTitle: "Case overview",
+    overviewPoints: [
+      "The case assesses how healthcare facilities are located relative to population, urban fabric, and the street network. The main goal is to identify areas with stronger or weaker pedestrian access to mapped healthcare facilities, zones where population is farther from the nearest services, and locations that may be treated as priorities for further assessment. The result is not an evaluation of actual healthcare quality, but an OSM-based accessibility proxy for spatial analysis."
+    ],
+    maps: "Maps",
+    imageTitles: [
+      "E2SFCA Healthcare Access — Dakar",
+      "E2SFCA Healthcare Access — Dakar2"
+    ],
+    keyFindingsTitle: "Sample findings",
+    keyFindingsCase1Title: "Sample findings — Dakar Healthcare Access",
+    keyFindingsCase2Title: "Sample findings — case 2",
+    keyFindingsCase1: [
+      "Analyzed population within selected AOI: ~1.16M people",
+      "98.7% of population is within 45 min on foot",
+      "Median nearest-facility walking time: ~6.6 min",
+      "Low-access core includes ~11.9% of population"
+    ],
+    keyFindingsCase2: [
+      "Median distance to the nearest healthcare facility in the pilot area: ~1.05 km",
+      "25% of populated cells are within 457 m of the nearest facility",
+      "25% of populated cells are farther than 4.12 km",
+      "The central urban fabric is better served than peripheral zones"
+    ],
+    methodTitle: "Methodological frame",
+    methodSteps: [
+      "The workflow combines open spatial data, a population grid, healthcare facilities, and travel time across the urban street network. Healthcare facilities are classified by type and assigned proxy capacity scores, while population demand is represented through a regular spatial grid. The E2SFCA model calculates a supply-to-demand ratio for each facility and an accessibility index for each population cell within a defined travel-time catchment. Raw index values are preserved as the technical model output, while the normalized layer is used for cartographic interpretation, zone comparison, and GIS-ready outputs."
+    ],
+    pdfTitles: [
+      "E2SFCA Healthcare Access — Dakar",
+      "E2SFCA Healthcare Access — "
+    ],
+    pdfOpen: "Open PDF"
+  },
+
+  fr: {
+    overviewTitle: "Vue d'ensemble",
+    overviewPoints: [
+      "Ce cas évalue la localisation des établissements de santé par rapport à la population, au tissu urbain et au réseau viaire. L'objectif principal est d'identifier les zones ayant une accessibilité piétonne plus forte ou plus faible aux établissements de santé cartographiés, les secteurs où la population est plus éloignée des services les plus proches, ainsi que les zones pouvant être considérées comme prioritaires pour une analyse complémentaire. Le résultat ne constitue pas une évaluation de la qualité réelle des soins, mais un proxy d'accessibilité basé sur OpenStreetMap pour l'analyse spatiale."
+    ],
+    maps: "Cartes",
+    imageTitles: [
+      "E2SFCA Healthcare Access — Dakar",
+      "E2SFCA Healthcare Access — Dakar2"
+    ],
+    keyFindingsTitle: "Résultats exemple",
+    keyFindingsCase1Title: "Sample findings — Dakar Healthcare Access",
+    keyFindingsCase2Title: "Résultats exemple — cas 2",
+    keyFindingsCase1: [
+      "Population analysée dans l'AOI sélectionnée : ~1,16M de personnes",
+      "98,7 % de la population se trouve à moins de 45 min à pied",
+      "Temps médian jusqu'à l'établissement le plus proche : ~6,6 min",
+      "Le noyau de faible accessibilité concerne ~11,9 % de la population"
+    ],
+    keyFindingsCase2: [
+      "Distance médiane au service de santé le plus proche dans la zone pilote : ~1,05 km",
+      "25 % des cellules peuplées sont à moins de 457 m du plus proche établissement",
+      "25 % des cellules peuplées sont à plus de 4,12 km",
+      "Le tissu urbain central est mieux desservi que les zones périphériques"
+    ],
+    methodTitle: "Cadre méthodologique",
+    methodSteps: [
+      "Le workflow combine des données spatiales ouvertes, une grille de population, des établissements de santé et des temps de déplacement sur le réseau viaire urbain. Les établissements sont classés par type et reçoivent une capacité proxy, tandis que la demande de population est représentée par une grille spatiale régulière. Le modèle E2SFCA calcule un ratio offre-demande pour chaque établissement, puis un indice d'accessibilité pour chaque cellule de population dans un bassin défini par le temps de déplacement. Les valeurs brutes sont conservées comme sortie technique, tandis que la couche normalisée sert à l'interprétation cartographique, à la comparaison des zones et à l'export de couches SIG prêtes à l'emploi."
+    ],
+    pdfTitles: [
+      "E2SFCA Healthcare Access — Dakar",
+      "E2SFCA Healthcare Access — "
+    ],
+    pdfOpen: "Ouvrir le PDF"
+  }
+};
+---
+
+<SiteLayout2 pageTranslations={pageTranslations}>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .block {
+      --case-border: #d9e1ea;
+      --case-surface: rgba(255, 255, 255, 0.96);
+      --case-surface-muted: #fbfdff;
+      --case-heading: #1d3d67;
+      --case-subheading: #284a73;
+      --case-text: #425b78;
+      --case-muted: #5d6f86;
+      --case-link: #174b87;
+
+      background: var(--case-surface);
+      padding: 26px 24px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      border: 1px solid var(--case-border);
+      box-shadow: 0 8px 20px rgba(40, 60, 90, 0.05);
+      overflow: hidden;
+    }
+
+    .block:first-of-type {
+      margin-top: 0;
+    }
+
+    .block h2 {
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8edf3;
+      color: var(--case-heading);
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .list-block {
+      margin: 0;
+      padding-left: 1.25rem;
+      color: var(--case-text);
+      line-height: 1.8;
+      list-style-type: disc;
+    }
+
+    .list-block li {
+      margin-bottom: 4px;
+    }
+
+    .overview-text {
+      margin: 0;
+      color: var(--case-text);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .overview-text p {
+      margin: 0 0 10px;
+    }
+
+    .overview-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .image-card {
+      background: #fff;
+      border: 1px solid #dde5ed;
+      border-radius: 14px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .image-caption {
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--case-muted);
+    }
+
+    .image-caption a {
+      color: var(--case-link);
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .methodology-frame-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .methodology-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .methodology-card ul,
+    .methodology-card .list-block {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .methodology-card li,
+    .methodology-card .list-block li {
+      margin: 0;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .brief-card {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-width: 0;
+    }
+
+    .pdf-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .pdf-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .pdf-card a {
+      color: var(--case-link);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .findings-card {
+      background: var(--case-surface-muted);
+      border: 1px solid #e1e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      min-width: 0;
+    }
+
+    .findings-card h3 {
+      margin: 0 0 12px;
+      color: var(--case-subheading);
+      font-size: 18px;
+    }
+
+    .block li,
+    .image-caption a,
+    .pdf-card h3,
+    .findings-card h3 {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .image-grid,
+      .findings-grid,
+      .brief-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .block {
+        padding: 18px 16px;
+        border-radius: 14px;
+      }
+
+      .block h2 {
+        font-size: 22px;
+        line-height: 1.2;
+      }
+
+      .pdf-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+
+      .pdf-card,
+      .info-card,
+      .findings-card {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .findings-card h3 {
+        font-size: 17px;
+        line-height: 1.3;
+      }
+    }
+  </style>
+
+  <div class="block">
+    <h2 id="overview-heading">{translations.ru.overviewTitle}</h2>
+    <div class="overview-text" id="overview-text">
+      {translations.ru.overviewPoints.map((item) => (
+        <p>{item}</p>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="maps-heading">{translations.ru.maps}</h2>
+
+    <div class="image-grid">
+      {images.map((item, index) => (
+        <div class="image-card">
+          <a href={item.src} target="_blank" rel="noopener noreferrer">
+            <img
+              src={toOptimized(item.src)}
+              style="width: 100%; height: auto;"
+              alt={`healthcare-map-${index + 1}`}
+            />
+          </a>
+          <div class="image-caption">
+            <a href={item.src} target="_blank" rel="noopener noreferrer" id={`image-title-${index}`}>
+              {translations.ru.imageTitles[index]}
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="findings-heading">{translations.ru.keyFindingsTitle}</h2>
+
+    <div class="findings-grid">
+      <div class="findings-card">
+        <h3 id="findings-case1-heading">{translations.ru.keyFindingsCase1Title}</h3>
+        <ul class="list-block" id="findings-case1-list">
+          {translations.ru.keyFindingsCase1.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="findings-card">
+        <h3 id="findings-case2-heading">{translations.ru.keyFindingsCase2Title}</h3>
+        <ul class="list-block" id="findings-case2-list">
+          {translations.ru.keyFindingsCase2.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2 id="method-heading">{translations.ru.methodTitle}</h2>
+
+    <div class="methodology-frame-stack">
+      <div class="info-card methodology-card">
+        <ul class="list-block" id="method-list">
+          {translations.ru.methodSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="brief-grid">
+        {pdfs.map((pdf, index) => (
+          <div class="pdf-card brief-card">
+            <h3 id={`pdf-title-${index}`}>{translations.ru.pdfTitles[index]}</h3>
+            <a href={pdf.file} target="_blank" rel="noopener noreferrer" class="pdf-open">
+              {translations.ru.pdfOpen}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <script define:vars={{ translations }}>
+    const i18n = translations;
+    const LANG_KEY = "lang";
+
+    const staticTextFields = [
+      ["overview-heading", "overviewTitle"],
+      ["findings-heading", "keyFindingsTitle"],
+      ["findings-case1-heading", "keyFindingsCase1Title"],
+      ["findings-case2-heading", "keyFindingsCase2Title"],
+      ["maps-heading", "maps"],
+      ["method-heading", "methodTitle"]
+    ];
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function fillListElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;
+          return li;
+        })
+      );
+    }
+
+    function fillParagraphElement(id, items) {
+      const root = document.getElementById(id);
+      if (!root) return;
+      root.replaceChildren(
+        ...items.map((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          return p;
+        })
+      );
+    }
+
+    function applyIndexedTitles(prefix, titles) {
+      titles.forEach((title, index) => {
+        setText(`${prefix}-${index}`, title);
+      });
+    }
+
+    function applyHealthcareCopy(lang) {
+      const t = i18n[lang];
+      if (!t) return;
+
+      for (const [id, key] of staticTextFields) {
+        setText(id, t[key]);
+      }
+
+      fillParagraphElement("overview-text", t.overviewPoints);
+      fillListElement("findings-case1-list", t.keyFindingsCase1);
+      fillListElement("findings-case2-list", t.keyFindingsCase2);
+      fillListElement("method-list", t.methodSteps);
+
+      applyIndexedTitles("image-title", t.imageTitles);
+      applyIndexedTitles("pdf-title", t.pdfTitles);
+
+      document.querySelectorAll(".pdf-open").forEach((el) => {
+        el.textContent = t.pdfOpen;
+      });
+    }
+
+    function initHealthcarePage() {
+      applyHealthcareCopy(localStorage.getItem(LANG_KEY) || "ru");
+
+      window.addEventListener("languageChanged", (event) => {
+        applyHealthcareCopy(event.detail.lang);
+      });
+    }
+
+    initHealthcarePage();
+  </script>
+</SiteLayout2>
