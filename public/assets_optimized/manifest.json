@@ -29,15 +29,20 @@
     "width": 1080,
     "height": 1440
   },
+  "/assets/healthcare-access/images/thies_healthcare_access.png": {
+    "optimizedUrl": "/assets_optimized/healthcare-access/images/thies_healthcare_access.webp",
+    "width": 1080,
+    "height": 1440
+  },
   "/assets/hotspots/images/aleppo_hotspots.png": {
     "optimizedUrl": "/assets_optimized/hotspots/images/aleppo_hotspots.webp",
     "width": 1080,
-    "height": 1920
+    "height": 1080
   },
   "/assets/hotspots/images/mali_hotspots.png": {
     "optimizedUrl": "/assets_optimized/hotspots/images/mali_hotspots.webp",
     "width": 1080,
-    "height": 1920
+    "height": 1080
   },
   "/assets/humanitarian/images/mission1a.png": {
     "optimizedUrl": "/assets_optimized/humanitarian/images/mission1a.webp",
@@ -111,6 +116,11 @@
   },
   "/assets/suitability-index/images/potato_suitability.png": {
     "optimizedUrl": "/assets_optimized/suitability-index/images/potato_suitability.webp",
+    "width": 1080,
+    "height": 1440
+  },
+  "/assets/water-access/images/mirriah_water_access.png": {
+    "optimizedUrl": "/assets_optimized/water-access/images/mirriah_water_access.webp",
     "width": 1080,
     "height": 1440
   },

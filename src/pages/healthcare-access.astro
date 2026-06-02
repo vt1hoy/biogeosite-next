@@ -24,7 +24,7 @@ const pageTranslations = {
 
 const images = [
   { src: "/assets/healthcare-access/images/dakar_healthcare_access.png" },
-  { src: "/assets/healthcare-access/images/_health_access.png" }
+  { src: "/assets/healthcare-access/images/thies_healthcare_access.png" }
 ];
 
 function toOptimized(src) {
@@ -33,7 +33,7 @@ function toOptimized(src) {
 
 const pdfs = [
   { file: "/assets/healthcare-access/pdf/dakar_healthcare_access.pdf" },
-  { file: "/assets/healthcare-access/pdf/dakar_healthcare_access2.pdf" }
+  { file: "/assets/healthcare-access/pdf/thies_healthcare_access.pdf" }
 ];
 
 const translations = {
@@ -45,22 +45,22 @@ const translations = {
     maps: "Карты",
     imageTitles: [
       "E2SFCA Healthcare Access — Dakar",
-      "E2SFCA Healthcare Access — Dakar2"
+      "E2SFCA Healthcare Access — Thiès"
     ],
-    keyFindingsTitle: "Пример результатов",
-    keyFindingsCase1Title: "Sample findings — Dakar Healthcare Access",
-    keyFindingsCase2Title: "Пример результатов — кейс 2",
+    keyFindingsTitle: "Результаты кейса",
+    keyFindingsCase1Title: "Результаты кейса — доступность медицинских услуг в Дакаре",
+    keyFindingsCase2Title: "Результаты кейса — доступность медицинских услуг в Тиесе",
     keyFindingsCase1: [
-      "Analyzed population within selected AOI: ~1.16M people",
-      "98.7% of population is within 45 min on foot",
-      "Median nearest-facility walking time: ~6.6 min",
-      "Low-access core includes ~11.9% of population"
+      "Проанализированное население в выбранной AOI: ~1.16 млн человек",
+      "98.7% населения находится в пределах 45 минут пешком",
+      "Медианное время пешком до ближайшего медобъекта: ~6.6 мин",
+      "Низкодоступная зона включает ~11.9% населения (normalized index ≤ 20)"
     ],
     keyFindingsCase2: [
-      "Медианная дистанция до ближайшего медобъекта в пилотной зоне: ~1.05 км",
-      "25% populated cells находятся в пределах 457 м от ближайшего объекта",
-      "25% populated cells расположены дальше 4.12 км",
-      "Центральная городская ткань обеспечена лучше, чем периферийные зоны"
+      "Проанализированное население в выбранной AOI: ~1.19 млн человек",
+      "50.3% населения находится в пределах 45 минут пешком",
+      "Медианное время пешком до ближайшего медобъекта: ~16.0 мин",
+      "Низкодоступная зона включает ~71.4% населения (normalized index ≤ 20)"
     ],
     methodTitle: "Методологическая рамка",
     methodSteps: [
@@ -68,7 +68,7 @@ const translations = {
     ],
     pdfTitles: [
       "E2SFCA Healthcare Access — Dakar",
-      "E2SFCA Healthcare Access — "
+      "E2SFCA Healthcare Access — Thiès"
     ],
     pdfOpen: "Открыть PDF"
   },
@@ -81,11 +81,11 @@ const translations = {
     maps: "Maps",
     imageTitles: [
       "E2SFCA Healthcare Access — Dakar",
-      "E2SFCA Healthcare Access — Dakar2"
+      "E2SFCA Healthcare Access — Thiès"
     ],
-    keyFindingsTitle: "Sample findings",
-    keyFindingsCase1Title: "Sample findings — Dakar Healthcare Access",
-    keyFindingsCase2Title: "Sample findings — case 2",
+    keyFindingsTitle: "Case findings",
+    keyFindingsCase1Title: "Case findings — Dakar Healthcare Access",
+    keyFindingsCase2Title: "Case findings — Thies Healthcare Access",
     keyFindingsCase1: [
       "Analyzed population within selected AOI: ~1.16M people",
       "98.7% of population is within 45 min on foot",
@@ -93,10 +93,10 @@ const translations = {
       "Low-access core includes ~11.9% of population"
     ],
     keyFindingsCase2: [
-      "Median distance to the nearest healthcare facility in the pilot area: ~1.05 km",
-      "25% of populated cells are within 457 m of the nearest facility",
-      "25% of populated cells are farther than 4.12 km",
-      "The central urban fabric is better served than peripheral zones"
+      "Analyzed population within selected AOI: ~1.19M people",
+      "50.3% of population is within 45 min on foot",
+      "Median nearest-facility walking time: ~16.0 min",
+      "Low-access core includes ~71.4% of population (normalized index ≤ 20)"
     ],
     methodTitle: "Methodological frame",
     methodSteps: [
@@ -104,7 +104,7 @@ const translations = {
     ],
     pdfTitles: [
       "E2SFCA Healthcare Access — Dakar",
-      "E2SFCA Healthcare Access — "
+      "E2SFCA Healthcare Access — Thiès"
     ],
     pdfOpen: "Open PDF"
   },
@@ -117,22 +117,22 @@ const translations = {
     maps: "Cartes",
     imageTitles: [
       "E2SFCA Healthcare Access — Dakar",
-      "E2SFCA Healthcare Access — Dakar2"
+      "E2SFCA Healthcare Access — Thiès"
     ],
-    keyFindingsTitle: "Résultats exemple",
-    keyFindingsCase1Title: "Sample findings — Dakar Healthcare Access",
-    keyFindingsCase2Title: "Résultats exemple — cas 2",
+    keyFindingsTitle: "Résultats clés",
+    keyFindingsCase1Title: "Résultats clés — accessibilité aux soins de santé à Dakar",
+    keyFindingsCase2Title: "Résultats clés — accessibilité aux soins de santé à Thiès",
     keyFindingsCase1: [
       "Population analysée dans l'AOI sélectionnée : ~1,16M de personnes",
       "98,7 % de la population se trouve à moins de 45 min à pied",
       "Temps médian jusqu'à l'établissement le plus proche : ~6,6 min",
-      "Le noyau de faible accessibilité concerne ~11,9 % de la population"
+      "Le noyau de faible accessibilité concerne ~11,9 % de la population (indice normalisé ≤ 20)"
     ],
     keyFindingsCase2: [
-      "Distance médiane au service de santé le plus proche dans la zone pilote : ~1,05 km",
-      "25 % des cellules peuplées sont à moins de 457 m du plus proche établissement",
-      "25 % des cellules peuplées sont à plus de 4,12 km",
-      "Le tissu urbain central est mieux desservi que les zones périphériques"
+      "Population analysée dans l’AOI sélectionnée : ~1,19 M de personnes",
+      "50,3 % de la population se trouve à moins de 45 min à pied",
+      "Temps médian  jusqu'à l'établissement le plus proche : ~16,0 min",
+      "Le noyau de faible accessibilité concerne ~71,4 % de la population (indice normalisé ≤ 20)"
     ],
     methodTitle: "Cadre méthodologique",
     methodSteps: [
@@ -140,7 +140,7 @@ const translations = {
     ],
     pdfTitles: [
       "E2SFCA Healthcare Access — Dakar",
-      "E2SFCA Healthcare Access — "
+      "E2SFCA Healthcare Access — Thiès"
     ],
     pdfOpen: "Ouvrir le PDF"
   }
