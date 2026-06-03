@@ -8,24 +8,24 @@ const pageTranslations = {
   ru: {
     title: "Sand Pressure",
     subtitle:
-      "Пилотный GIS/RS-кейс по оценке sand/bare-surface pressure вокруг Нуакшота. Sand Pressure pilot показывает, как Landsat 8/9 bands 2–7, спектральные индексы, городские слои OSM и дорожные сети могут использоваться для создания sand/bare proxy-карт и метрик давления."
+      "Пилотный GIS/RS-кейс по оценке sand/bare-surface pressure. Sand Pressure pilot показывает, как Landsat 8/9 bands 2–7, спектральные индексы, городские слои OSM и дорожные сети могут использоваться для создания sand/bare proxy-карт и метрик давления."
   },
   en: {
     title: "Sand Pressure",
     subtitle:
-      "A pilot GIS/RS case for assessing sand/bare-surface pressure around Nouakchott. The Sand Pressure pilot shows how Landsat 8/9 bands 2–7, spectral indices, OSM urban layers, and road networks can be used to produce sand/bare proxy maps and pressure metrics."
+      "A pilot GIS/RS case for assessing sand/bare-surface pressure. The Sand Pressure pilot shows how Landsat 8/9 bands 2–7, spectral indices, OSM urban layers, and road networks can be used to produce sand/bare proxy maps and pressure metrics."
   },
   fr: {
     title: "Pression sableuse",
     subtitle:
-      "Un cas pilote SIG/télédétection pour évaluer la pression des surfaces sableuses et nues autour de Nouakchott. Le pilote Sand Pressure montre comment les bandes 2–7 de Landsat 8/9, les indices spectraux, les couches urbaines OSM et les réseaux routiers peuvent être utilisés pour produire des cartes proxy sand/bare et des métriques de pression."
+      "Un cas pilote SIG/télédétection pour évaluer la pression des surfaces sableuses et nues. Le pilote Sand Pressure montre comment les bandes 2–7 de Landsat 8/9, les indices spectraux, les couches urbaines OSM et les réseaux routiers peuvent être utilisés pour produire des cartes proxy sand/bare et des métriques de pression."
   }
 };
 
 // Temporary: placeholder maps until /assets/sand-pressure/images/ assets are ready
 const images = [
   { src: "/assets/sand-pressure/images/nouakchott_sand_pressure.png" },
-  { src: "/assets/sand-pressure/images/nouakchott_sand_pressure2.png" }
+  { src: "/assets/sand-pressure/images/N'Djamena_sand_pressure.png" }
 ];
 
 function toOptimized(src) {
@@ -34,7 +34,7 @@ function toOptimized(src) {
 
 const pdfs = [
   { file: "/assets/sand-pressure/pdf/nouakchott_sand_pressure.pdf" },
-  { file: "/assets/sand-pressure/pdf/nouakchott_sand_pressure2.pdf" }
+  { file: "/assets/sand-pressure/pdf/N'Djamena_sand_pressure.pdf" }
 ];
 
 const translations = {
@@ -44,10 +44,10 @@ const translations = {
       "Кейс оценивает, где песчаные и оголённые поверхности концентрируются относительно городской ткани Нуакшота и основных дорожных коридоров. Основная задача — выявить зоны, где сухие открытые поверхности наиболее заметны в спектральном сигнале, где они подходят к городской кромке и где пересекаются с транспортными коридорами. Результат не является официальной картой дюн или моделью переноса песка, а работает как Landsat-based sand/bare-surface proxy для пространственного анализа."
     ],
     maps: "Карты",
-    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — Nouakchott2"],
+    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — N'Djamena"],
     keyFindingsTitle: "Результаты кейса",
-    keyFindingsCase1Title: "Case findings — Nouakchott Sand Pressure",
-    keyFindingsCase2Title: "Результаты кейса — кейс 2",
+    keyFindingsCase1Title: "Результаты кейса — Нуакшот Sand Pressure",
+    keyFindingsCase2Title: "Результаты кейса — Нджамена Sand Pressure",
     keyFindingsCase1: [
       "Анализируемая AOI: ~1 604,5 км²",
       "High sand/bare area: ~773,1 км²",
@@ -56,9 +56,11 @@ const translations = {
       "Road-corridor pressure: ~12,6% в буфере 500 м"
     ],
     keyFindingsCase2: [
-      "Пример метрики 1 (placeholder)",
-      "Пример метрики 2 (placeholder)",
-      "Пример вывода (placeholder)"
+      "Анализируемая AOI: ~503,8 км²",
+      "High sand/bare area: ~153,8 км²",
+      "High sand/bare share: ~30,4% AOI",
+      "Urban-edge pressure: ~25,9% в буфере 500 м",
+      "Road-corridor pressure: ~8,9% в буфере 500 м"
     ],
     methodTitle: "Методологическая рамка",
     methodSteps: [
@@ -66,7 +68,7 @@ const translations = {
     ],
     pdfTitles: [
       "Sand pressure — Nouakchott",
-      "Sand pressure — Nouakchott2"
+      "Sand pressure — N'Djamena"
     ],
     pdfOpen: "Открыть PDF"
   },
@@ -77,10 +79,10 @@ const translations = {
       "The case assesses where sand-dominated and bare-surface conditions are concentrated relative to Nouakchott's urban footprint and main road corridors. The main goal is to identify areas where dry exposed surfaces are most visible in the spectral signal, where they approach the urban edge, and where they intersect transport corridors. The result is not an official dune map or sediment-transport model, but a Landsat-based sand/bare-surface proxy for spatial analysis."
     ],
     maps: "Maps",
-    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — Nouakchott2"],
+    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — N'Djamena"],
     keyFindingsTitle: "Case findings",
     keyFindingsCase1Title: "Case findings — Nouakchott Sand Pressure",
-    keyFindingsCase2Title: "Case findings — case 2",
+    keyFindingsCase2Title: "Case findings — N'Djamena Sand Pressure",
     keyFindingsCase1: [
       "Analyzed AOI: ~1,604.5 km²",
       "High sand/bare area: ~773.1 km²",
@@ -89,9 +91,11 @@ const translations = {
       "Road-corridor pressure: ~12.6% within 500 m buffer"
     ],
     keyFindingsCase2: [
-      "Sample metric 1 (placeholder)",
-      "Sample metric 2 (placeholder)",
-      "Sample insight (placeholder)"
+      "Analyzed AOI: ~503.8 km²",
+      "High sand/bare area: ~153.8 km²",
+      "High sand/bare share: ~30.4% of AOI",
+      "Urban-edge pressure: ~25.9% within 500 m buffer",
+      "Road-corridor pressure: ~8.9% within 500 m buffer"
     ],
     methodTitle: "Methodological frame",
     methodSteps: [
@@ -99,7 +103,7 @@ const translations = {
     ],
     pdfTitles: [
       "Sand pressure — Nouakchott",
-      "Sand pressure — Nouakchott2"
+      "Sand pressure — N'Djamena"
     ],
     pdfOpen: "Open PDF"
   },
@@ -110,10 +114,10 @@ const translations = {
       "Ce cas évalue où les surfaces sableuses et nues se concentrent par rapport à l'empreinte urbaine de Nouakchott et aux principaux corridors routiers. L'objectif principal est d'identifier les zones où les surfaces sèches exposées sont les plus visibles dans le signal spectral, où elles se rapprochent de la limite urbaine et où elles croisent les corridors de transport. Le résultat n'est pas une carte officielle des dunes ni un modèle de transport du sable, mais un proxy sand/bare-surface basé sur Landsat pour l'analyse spatiale."
     ],
     maps: "Cartes",
-    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — Nouakchott2"],
+    imageTitles: ["Sand pressure — Nouakchott", "Sand pressure — N'Djamena"],
     keyFindingsTitle: "Résultats clés",
-    keyFindingsCase1Title: "Case findings — Nouakchott Sand Pressure",
-    keyFindingsCase2Title: "Résultats clés — cas 2",
+    keyFindingsCase1Title: "Résultats clés — Nouakchott Sand Pressure",
+    keyFindingsCase2Title: "Résultats clés — N'Djamena Sand Pressure",
     keyFindingsCase1: [
       "AOI analysée : ~1 604,5 km²",
       "Surface high sand/bare : ~773,1 km²",
@@ -122,9 +126,11 @@ const translations = {
       "Pression sur les corridors routiers : ~12,6 % dans le buffer de 500 m"
     ],
     keyFindingsCase2: [
-      "Métrique exemple 1 (placeholder)",
-      "Métrique exemple 2 (placeholder)",
-      "Exemple de lecture (placeholder)"
+      "AOI analysée : ~503,8 km²",
+      "Surface high sand/bare : ~153,8 km²",
+      "Part high sand/bare : ~30,4 % de l'AOI",
+      "Pression sur la limite urbaine : ~25,9 % dans le buffer de 500 m",
+      "Pression sur les corridors routiers : ~8,9 % dans le buffer de 500 m"
     ],
     methodTitle: "Cadre méthodologique",
     methodSteps: [
@@ -132,7 +138,7 @@ const translations = {
     ],
     pdfTitles: [
       "Sand pressure — Nouakchott",
-      "Sand pressure — Nouakchott2"
+      "Sand pressure — N'Djamena"
     ],
     pdfOpen: "Ouvrir le PDF"
   }
